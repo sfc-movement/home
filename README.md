@@ -17,9 +17,9 @@ SFC 학생신앙운동 공식 홈페이지 리뉴얼 시안입니다. 여러 곳
 | org.html | 조직 |
 | ministry.html | 사역 |
 | vision-trip.html | 비전트립 |
-| apsionary.html | 앱셔너리 |
+| apsionary.html | 엡셔너리 |
 | join.html | 함께하기 |
-| apply.html | 신청 |
+| apply.html | 가입 신청하기 |
 | sponsor.html | 후원 |
 
 ## 개선 제안 버튼
