@@ -22,5 +22,6 @@
     pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on'));
     pop.querySelector('.ap-pop-go').focus({ preventScroll: true });
     document.addEventListener('keydown', onKey);
-  }, document.documentElement.classList.contains('hb-seen') ? 400 : 2200);
+  }, document.documentElement.classList.contains('hb-seen') ? 400
+     : document.querySelector('.hc.intro-light') ? 3600 : document.querySelector('.hc.intro') ? 2900 : 2200);
 })();
