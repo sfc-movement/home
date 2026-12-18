@@ -510,3 +510,6 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 .ab .nx-all a[aria-current]{color:var(--a-ink);font-weight:700}
 @media (max-width:900px){.ab a.nx{grid-template-columns:minmax(0,1fr);row-gap:24px}.nx-img{grid-row:1}.nx-go{margin-top:20px}}
 @media (prefers-reduced-motion:reduce){.nx-go svg,.nx-img img{transition:none}}
+.ab .nx-wrap a{font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:normal;text-decoration:none}
+.ab .nx-wrap .nx-all a{font-size:15px}
+.ab .nx-wrap .nx-all a[aria-current]{font-weight:700}
