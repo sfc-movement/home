@@ -10,7 +10,7 @@
 .ab a.mc:hover img{transform:scale(1.04)}
 .ab a.mc:focus-visible{outline:3px solid var(--a-ink);outline-offset:3px}
 @media (max-width:900px){
-  .mc-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1 * max(4vw,18px));margin-right:calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 4px;scrollbar-width:none}
+  .mc-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1 * max(4vw,18px));margin-right:calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 4px;scrollbar-width:none;scroll-padding-inline:max(4vw,18px)}
   .mc-grid::-webkit-scrollbar{display:none}
   .mc-grid li{flex:0 0 72vw;scroll-snap-align:start}
 }
