@@ -1,0 +1,128 @@
+/* SFC가 처음이라면(first.html): 글과 큰 사진을 번갈아 놓고, 색 면은 중고생 구간 하나만 쓴다 */
+.m2{--blue:#27509b}
+.m2 .in{max-width:1200px;margin:0 auto;padding-left:max(4vw,18px);padding-right:max(4vw,18px)}
+.m2 h2{font-weight:800;font-size:clamp(28px,3vw,42px);line-height:1.3;letter-spacing:-.04em;word-break:keep-all}
+.m2 .sub{margin-top:16px;font-size:17px;line-height:1.8;color:var(--a-2);max-width:28em}
+.m2 .ph{margin:0;border-radius:8px;overflow:hidden;background:var(--a-soft)}
+.m2 .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.m2 .cap{margin-top:8px;font-size:12.5px;color:var(--a-2)}
+.m2 .sec{padding-top:clamp(96px,11vw,150px)}
+.m2 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
+.m2 .split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+/* 첫 화면: 글 | 큰 학생 사진 */
+.m2-hero{padding-top:28px}
+.m2-hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);align-items:end;margin-top:clamp(24px,4vw,48px)}
+.m2-hero h1{font-size:clamp(36px,4.6vw,66px);line-height:1.18;letter-spacing:-.045em;word-break:keep-all}
+.m2-hero p{margin-top:24px;font-size:18px;line-height:1.8;color:var(--a-2);max-width:26em}
+.m2-hero .ab-btns{margin-top:32px}
+.m2-hero .ph{aspect-ratio:5/6;max-height:calc(100vh - 150px)}
+.m2-hero .txt{padding-bottom:clamp(8px,3vw,40px)}
+/* 줄 목록 */
+.m2 .rows{border-top:1px solid var(--a-ink)}
+.m2 .rows>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--a-line)}
+.m2 .rows dt{font-weight:700;font-size:16.5px;line-height:1.7}
+.m2 .rows dd{margin:0;font-size:16.5px;line-height:1.7;color:var(--a-ink)}
+.m2 .rows small{display:block;font-size:14px;font-weight:600;color:var(--blue)}
+.m2 .rows ul{display:grid;gap:6px}.m2 .rows li b{margin-right:8px}
+.m2 .left .ph{margin-top:36px;aspect-ratio:4/3}
+.m2 .note{margin-top:20px;font-size:16.5px;color:var(--a-2)}
+/* 진지한 질문: 흰 바탕에 큰 글씨 */
+.m2-q ol{margin-top:40px;border-top:1px solid var(--a-ink)}
+.m2-q li{padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--a-line);font-weight:700;font-size:clamp(24px,3.4vw,48px);line-height:1.3;letter-spacing:-.045em;word-break:keep-all}
+.m2-q p{margin-top:28px;font-size:17px;line-height:1.8;color:var(--a-2);max-width:36em}
+/* 선배 이야기: 세 개를 나란히 */
+.m2-v .g{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.m2-v figure{margin:0}
+.m2-v .ph{aspect-ratio:1/1;display:grid;place-items:center;font-size:14px;color:var(--a-2);background:repeating-linear-gradient(135deg,#eceef2 0 12px,#f5f6f8 12px 24px)}
+.m2-v blockquote{margin:20px 0 0;font-size:18px;line-height:1.65;letter-spacing:-.02em;word-break:keep-all}
+.m2-v figcaption{margin-top:10px;font-size:14px;color:var(--a-2)}
+.m2 .chk{display:inline-block;margin-top:24px;padding:3px 9px;border-radius:4px;background:#fff1bf;color:#16181d;font-size:13px}
+/* FAQ */
+.m2 .faq{border-top:1px solid var(--a-ink)}
+.m2 .faq details{border-bottom:1px solid var(--a-line)}
+.m2 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:17.5px;line-height:1.45}
+.m2 .faq summary::-webkit-details-marker{display:none}
+.m2 .faq summary::after{content:"";flex:none;width:9px;height:9px;margin:6px 4px 0 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.m2 .faq details[open] summary::after{transform:rotate(225deg)}
+.m2 .faq p{padding:0 0 22px;font-size:16px;line-height:1.75;color:var(--a-2)}
+.m2 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px)}
+.m2 .two h2{margin-bottom:28px}
+.m2 .words>div{grid-template-columns:120px minmax(0,1fr)}
+.m2 .words dd{color:var(--a-2)}
+/* 중고생: 이 페이지에서 유일한 색 면 */
+.m2-y{margin-top:clamp(96px,11vw,150px);padding:clamp(72px,8vw,120px) 0;background:var(--blue);color:#fff}
+.m2-y h2,.m2-y h3{color:#fff}
+.m2-y .sub{color:rgba(255,255,255,.85)}
+.m2-y .ph{aspect-ratio:16/10}
+.m2-y .cap{color:rgba(255,255,255,.7)}
+.m2-y .rows{margin-top:48px;border-color:rgba(255,255,255,.8)}
+.m2-y .rows>div{border-color:rgba(255,255,255,.28)}
+.m2-y .rows dd{color:rgba(255,255,255,.92)}
+.m2-y a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.m2-y .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.m2-y .btns a,.m2-y .btns span{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font:700 16px var(--sans);text-decoration:none}
+.m2-y .btns a{background:#fff;color:var(--blue)}
+.m2-y .btns span{border:1px dashed rgba(255,255,255,.55);color:rgba(255,255,255,.85)}
+.m2-y .two{margin-top:56px}
+.m2-y h3{font-size:20px;font-weight:700;margin-bottom:16px}
+.m2-y .faq{border-color:rgba(255,255,255,.8)}.m2-y .faq details{border-color:rgba(255,255,255,.28)}.m2-y .faq p{color:rgba(255,255,255,.88)}
+.m2-y .parent{border-top:1px solid rgba(255,255,255,.8)}
+.m2-y .parent li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.28);font-size:16px;line-height:1.7;color:rgba(255,255,255,.92)}
+.m2-y+.ab-end{margin-top:0;border-top:0}
+@media (max-width:900px){
+ .m2-hero .g,.m2 .split,.m2 .split.rev,.m2 .two{grid-template-columns:minmax(0,1fr)}
+ .m2-hero .ph{margin-top:32px;aspect-ratio:4/3}
+ .m2 .split>*+*{margin-top:32px}
+ .m2 .rows>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .m2-v .g{grid-template-columns:minmax(0,1fr)}
+ .m2-v .ph{aspect-ratio:16/9}
+}
+
+/* 맨 아래: 가입 신청 바로가기 + 채널 버튼 */
+.f-go{padding:0 0 clamp(72px,9vw,120px)}
+.f-go .in{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.f-apply{display:flex;align-items:center;gap:18px;padding:26px 28px;border-radius:16px;background:#27509b;color:#fff;text-decoration:none;transition:background .15s}
+.f-apply:hover{background:#1b3a75}
+.f-apply span{flex:1}
+.ab .f-apply b,.f-apply b{color:#fff;display:block;font:700 clamp(20px,2vw,24px)/1.35 var(--sans);letter-spacing:-.03em}
+.f-apply small{display:block;margin-top:4px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.86)}
+.f-go svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f-links{margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.f-links a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 16px;border-radius:14px;background:var(--a-soft);color:var(--a-ink);font:600 16px var(--sans);letter-spacing:-.02em;text-decoration:none;transition:background .15s}
+.f-links a:hover{background:var(--a-line)}
+.f-links a svg{color:var(--a-blue)}
+.f-apply:focus-visible,.f-links a:focus-visible{outline:2px solid var(--a-blue);outline-offset:3px}
+@media (max-width:720px){.f-links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f-apply{padding:22px 20px}}
+@media (prefers-reduced-motion:reduce){.f-apply,.f-links a{transition:none}}
+
+/* 낯선 말 말풍선(terms.js) */
+.term{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted;text-decoration-color:var(--a-blue);text-decoration-thickness:2px;text-underline-offset:4px}
+.term:hover,.term[aria-expanded=true]{color:var(--a-blue)}
+.term:focus-visible{outline:2px solid var(--a-blue);outline-offset:2px;border-radius:2px}
+.term-pop{position:absolute;z-index:70;width:min(300px,calc(100vw - 24px));padding:14px 16px;border-radius:12px;background:#16213b;color:#fff;box-shadow:0 12px 32px rgba(10,20,50,.25);font-size:15px;line-height:1.6}
+.term-pop::before{content:"";position:absolute;top:-6px;left:calc(var(--ax,50%) - 6px);width:12px;height:12px;background:#16213b;transform:rotate(45deg)}
+.term-pop b{display:block;font-weight:700;font-size:15.5px;margin-bottom:4px;color:#fff}
+.term-pop span{color:rgba(255,255,255,.88)}
+.term-pop[hidden]{display:none}
+.f-walk{margin:0 0 clamp(28px,4vw,40px);font:700 clamp(28px,4vw,44px)/1.3 var(--sans);letter-spacing:-.035em;color:var(--a-ink);word-break:keep-all}
+.f-go+.m2-y{margin-top:0}
+
+/* 중고생 안내: 사진 첫 화면으로 장면을 바꾸고, 아래 파란 칸은 사선으로 이어 붙임 */
+.m2-y{padding:0;background:none}
+.y-hero{position:relative;height:clamp(480px,48vw,640px);overflow:hidden;background:#11151c}
+.y-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.y-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,22,.1) 0%,rgba(10,14,22,.35) 45%,rgba(10,14,22,.85) 100%),linear-gradient(90deg,rgba(10,14,22,.5),rgba(10,14,22,0) 65%)}
+.y-hero-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(clamp(56px,7vw,110px) + 28px)}
+.y-hero h2{margin:0;font-size:clamp(32px,4.4vw,56px);line-height:1.2;letter-spacing:-.04em;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.y-hero .sub{margin:16px 0 0;max-width:34em;font-size:18px;line-height:1.7;color:rgba(255,255,255,.92)}
+.y-hero .btns{margin-top:24px}
+.y-cap{position:absolute;top:14px;right:max(4vw,18px);margin:0;font-size:12px;color:rgba(255,255,255,.75)}
+.y-body{position:relative;margin-top:calc(-1 * clamp(56px,7vw,110px));padding:calc(clamp(56px,7vw,110px) + 8px) 0 clamp(72px,8vw,120px);background:var(--blue);clip-path:polygon(0 clamp(56px,7vw,110px),100% 0,100% 100%,0 100%)}
+.y-body .rows{margin-top:0}
+@media (max-width:760px){
+  .y-hero{height:560px}
+  .y-hero h2{font-size:32px}
+  .y-hero .sub{font-size:16px}
+  .y-hero .btns{flex-direction:column;align-items:flex-start}
+}
+main .sub{position:static;opacity:1;visibility:visible;transform:none;min-width:0;padding:0;background:none;box-shadow:none;border:0;left:auto;top:auto;transition:none}
