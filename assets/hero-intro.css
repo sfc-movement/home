@@ -1,0 +1,46 @@
+/* 첫 화면 등장 연출. .hc에 intro 클래스가 있을 때만 작동한다.
+   A: 세 줄이 차례로 선다 / B(intro-light): 어둠 속에서 빛이 열린 뒤 세 줄이 선다. */
+@property --hc-r { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+.hc.intro h1 span { overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hc.intro h1 span i { display: block; font-style: normal; transform: translateY(108%); }
+.hc.intro .hc-side,
+.hc.intro .hc-cap,
+.hc.intro .hc-toggle { opacity: 0; }
+.hc.intro .hc-side { transform: translateY(14px); }
+
+.hc.intro.play h1 span i { animation: hcLine .95s cubic-bezier(.2, .75, .15, 1) forwards; }
+.hc.intro.play h1 span:nth-child(1) i { animation-delay: var(--d1, .25s); }
+.hc.intro.play h1 span:nth-child(2) i { animation-delay: var(--d2, .5s); }
+.hc.intro.play h1 span:nth-child(3) i { animation-delay: var(--d3, .75s); }
+.hc.intro.play .hc-side { animation: hcRise .8s cubic-bezier(.2, .75, .15, 1) var(--d4, 1.2s) forwards; }
+.hc.intro.play .hc-cap,
+.hc.intro.play .hc-toggle { animation: hcFade .6s ease var(--d5, 1.6s) forwards; }
+
+@keyframes hcLine { to { transform: translateY(0); } }
+@keyframes hcRise { to { opacity: 1; transform: translateY(0); } }
+@keyframes hcFade { to { opacity: 1; } }
+
+/* B: 빛 열림. 조명이 쏟아지는 무대 쪽에서 어둠이 걷힌다. */
+.hc-veil { display: none; }
+.hc.intro-light .hc-veil {
+  display: block; position: absolute; inset: 0; pointer-events: none; background: #07090d;
+  -webkit-mask: radial-gradient(circle at 50% 40%, transparent var(--hc-r), #000 calc(var(--hc-r) + 22%));
+          mask: radial-gradient(circle at 50% 40%, transparent var(--hc-r), #000 calc(var(--hc-r) + 22%));
+}
+.hc.intro-light.play .hc-veil { animation: hcLight 1.3s cubic-bezier(.45, 0, .2, 1) .1s forwards; }
+.hc.intro-light { --d1: .85s; --d2: 1.1s; --d3: 1.35s; --d4: 1.75s; --d5: 2.1s; }
+@keyframes hcLight { 0% { --hc-r: 0%; } 100% { --hc-r: 160%; } }
+
+/* 이미 본 화면, 동작 줄이기 설정: 연출 없이 완성된 화면 */
+.hc.intro.done h1 span i,
+.hc.intro.done .hc-side { transform: none; animation: none; }
+.hc.intro.done .hc-side,
+.hc.intro.done .hc-cap,
+.hc.intro.done .hc-toggle { opacity: 1; animation: none; }
+.hc.intro.done .hc-veil { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hc.intro h1 span i, .hc.intro .hc-side { transform: none; animation: none !important; }
+  .hc.intro .hc-side, .hc.intro .hc-cap, .hc.intro .hc-toggle { opacity: 1; animation: none !important; }
+  .hc-veil { display: none !important; }
+}
