@@ -279,3 +279,15 @@
 .hc+.hb-min{padding-top:clamp(48px,6vw,80px)}
 .hc-cap{position:absolute;right:max(4vw,18px);bottom:14px;margin:0;font-size:12px;color:rgba(255,255,255,.7)}
 .hc-bg img{object-position:var(--pos,50% 50%)}
+
+/* 이음: 칸은 모두 옅은 회색으로 통일하고, 채널 색은 로고 안에만 남긴다 */
+.ab a.go-home,.ab a.go-yt,.ab a.go-ig,.ab a.go-blog,.ab a.go-zine,.ab a.go-tstory,.ab a.go-cyam,.ab a.go-field,.ab a.go-alum{background:#f3f5f8;color:#16181d;box-shadow:none}
+.ab a.go:hover{background:#fff;box-shadow:inset 0 0 0 1.5px #d5dbe6,0 10px 24px -16px rgba(0,0,0,.35)}
+.go-t small{opacity:1;color:#646b76}
+.ic-sfc{color:#27509b}
+.go-yt .ic rect{fill:#ff0000}.go-yt .ic path{fill:#fff}
+.go-ig .ic rect,.go-ig .ic circle[fill="none"]{stroke:#d6249f}.go-ig .ic circle:not([fill="none"]){fill:#d6249f}
+.ab a.go-ig .go-t{text-shadow:none}
+.ic-blog{background:#03c75a;color:#fff}
+.ic-ts{background:#eb531f;color:#fff}
+.ic-cyam,.ic-alum{color:#27509b}
