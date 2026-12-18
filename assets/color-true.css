@@ -95,3 +95,28 @@ body.tb {
 
 /* 푸터: True Blue의 어두운 면 */
 .tb .foot { background: var(--tb-deep); }
+
+/* ── 모든 페이지 공통 ── */
+/* 마우스를 올렸을 때·선택·초점 = 행동 색 */
+.tb .ab :focus-visible, .tb .ap-links a:focus-visible, .tb .ap-in:focus, .tb .f-apply:focus-visible,
+.tb .f-links a:focus-visible, .tb .term:focus-visible, .tb .bd-row:focus-visible, .tb .bd-ctl:focus-visible,
+.tb .ap-pop button:focus-visible, .tb .ap-pop-go:focus-visible, .tb .ap-days-ctl button:focus-visible { outline-color: var(--act); }
+.tb .ab-btns .b1:hover, .tb .ab .sym-play:hover, .tb .ab .sp-btn:hover, .tb .ab a.vid:hover .vid-play,
+.tb .ab a.vid:focus-visible .vid-play, .tb .ab .hs-play:hover, .tb .bd-song .bd-play:hover { background: var(--act); }
+.tb .sym-link a:hover { color: var(--act); }
+.tb .ap-chk input { accent-color: var(--act); }
+
+/* 신청·가입처럼 누르는 큰 버튼 = 행동 색 */
+.tb .ap-links .main, .tb .ap-send, .tb .ap-pop-go, .tb .f-apply, .tb .ap-done .ok { background: var(--act); }
+.tb .ap-send:hover, .tb .ap-pop-go:hover, .tb .f-apply:hover { background: var(--act-h); }
+.tb .ap-links svg, .tb .f-links a svg { color: var(--act); }
+
+/* 뜻 풀이 낱말(처음이라면): 밑줄과 열린 상태는 행동 색 */
+.tb .term { text-decoration-color: var(--act); }
+.tb .term:hover, .tb .term[aria-expanded=true] { color: var(--act); }
+.tb .m2 { --blue: var(--tb); }
+
+/* 개선 제안 버튼 */
+.tb .fbk-fab:hover, .tb .fbk-send:hover, .tb .fbk-copy:hover { background: var(--act); }
+.tb .fbk-fab:focus-visible { outline-color: var(--act); }
+.tb .fbk-f :focus-visible { outline-color: var(--act); border-color: var(--act); }
