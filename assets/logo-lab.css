@@ -1,0 +1,9 @@
+/* 배지·로고 배치 비교 시안 */
+/* A: 배지를 로고와 같은 파랑 단색으로 맞춰 한 묶음으로 */
+.la .brand .brand-badge{height:36px;margin-right:0}
+.la .brand{gap:10px}
+/* B: 머리글은 새 로고만, 배지는 크게 보이는 자리로 */
+.lb .brand .brand-badge{display:none}
+.lb .hc-badge{height:clamp(84px,8vw,124px)}
+.lb .foot-seal{display:block;width:72px;height:auto;margin-bottom:20px}
+@media (max-width:760px){.la .brand .brand-badge{height:30px}.lb .foot-seal{width:56px}}
