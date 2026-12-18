@@ -487,3 +487,26 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 /* 머리띠: 로고 왼편 SFC 배지 */
 .brand .brand-badge{display:block;height:40px;width:auto;margin-right:-2px;flex:none}
 @media (max-width:760px){.brand .brand-badge{height:32px}}
+
+/* 다음 이야기: 다음 페이지 이름·한 줄 소개·사진을 묶은 카드 + SFC 소개 전체 목차 */
+.nx-wrap .in{padding-top:clamp(48px,6vw,72px);padding-bottom:clamp(56px,7vw,96px)}
+.ab a.nx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:center;color:var(--a-ink);text-decoration:none}
+.nx-txt{display:flex;flex-direction:column;align-items:flex-start}
+.nx-k{font:500 15px var(--sans);color:var(--a-2)}
+.nx-txt b{margin-top:10px;font:800 clamp(32px,3.6vw,48px)/1.15 var(--sans);letter-spacing:-.04em}
+.nx-d{margin-top:10px;font-size:17px;line-height:1.6;color:var(--a-2);word-break:keep-all}
+.nx-go{display:grid;place-items:center;width:52px;height:52px;margin-top:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--a-ink)}
+.nx-go svg{width:22px;height:22px;transition:transform .25s ease}
+.nx-img{display:block;aspect-ratio:16/8;border-radius:8px;overflow:hidden;background:var(--a-soft)}
+.nx-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ab a.nx:hover .nx-go svg{transform:translateX(4px)}
+.ab a.nx:hover .nx-img img{transform:scale(1.03)}
+.ab a.nx:focus-visible{outline:2px solid var(--a-ink);outline-offset:6px;border-radius:8px}
+.nx-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:clamp(40px,5vw,64px);padding-top:20px;border-top:1px solid var(--a-line);font-size:15px}
+.nx-all span{color:var(--a-2)}
+.nx-all ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+.ab .nx-all a{color:var(--a-2);text-decoration:none}
+.ab .nx-all a:hover{color:var(--a-ink)}
+.ab .nx-all a[aria-current]{color:var(--a-ink);font-weight:700}
+@media (max-width:900px){.ab a.nx{grid-template-columns:minmax(0,1fr);row-gap:24px}.nx-img{grid-row:1}.nx-go{margin-top:20px}}
+@media (prefers-reduced-motion:reduce){.nx-go svg,.nx-img img{transition:none}}
