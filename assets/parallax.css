@@ -1,15 +1,15 @@
 /* 메인 '80년의 행렬': 스크롤하면 기울어진 사진 세 줄이 펴지며 서로 엇갈려 흐른다. 청색 면 위에서. */
 .px { position: relative; height: 180vh; background: var(--tb, #0a3a8f); color: #fff; }
-.px-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 1000px; display: flex; flex-direction: column; justify-content: center; }
+.px-stick { position: sticky; top: 76px; height: calc(100vh - 76px); overflow: hidden; perspective: 1000px; display: flex; flex-direction: column; justify-content: center; }
 .px-head { position: relative; z-index: 2; padding-bottom: clamp(28px, 4vh, 48px); opacity: var(--hd, 0); transform: translateY(calc((1 - var(--hd, 0)) * 16px)); }
 .px-head p { margin: 0 0 10px; font: 600 15px var(--sans); letter-spacing: .02em; color: rgba(255, 255, 255, .72); }
-.px-head h2 { margin: 0; font: 800 clamp(30px, 4.2vw, 60px)/1.18 var(--sans); letter-spacing: -.045em; word-break: keep-all; }
+.px-head h2 { margin: 0; color: #fff; font: 800 clamp(30px, 4.2vw, 60px)/1.18 var(--sans); letter-spacing: -.045em; word-break: keep-all; }
 .px-stage { display: flex; flex-direction: column; gap: clamp(12px, 1.6vw, 20px); transform-origin: 50% 0;
   transform: translateY(var(--ty, 0px)) rotateX(var(--rx, 0deg)) rotateZ(var(--rz, 0deg)); opacity: var(--op, 1); will-change: transform, opacity; }
 .px-row { display: flex; gap: clamp(12px, 1.6vw, 20px); width: max-content; will-change: transform; }
-.px-row.r1, .px-row.r3 { transform: translateX(calc(-28vw + var(--x, 0px))); }
+.px-row.r1, .px-row.r3 { transform: translateX(calc(-62vw + var(--x, 0px))); }
 .px-row.r2 { transform: translateX(calc(-8vw - var(--x, 0px))); }
-.px-card { position: relative; flex: none; width: clamp(200px, 22vw, 340px); aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, .08); }
+.px-card { position: relative; flex: none; width: min(clamp(180px, 20vw, 320px), calc((100vh - 300px) * .44)); aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, .08); }
 .px-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
 a.px-card { color: #fff; text-decoration: none; }
 a.px-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(6, 20, 50, .75)); transition: background .3s; }
@@ -20,10 +20,11 @@ a.px-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 @media (max-width: 760px) {
   .px { height: 150vh; }
+  .px-stick { top: 64px; height: calc(100vh - 64px); }
   .px-stage { transform: none !important; opacity: 1 !important; }
   .px-row.r3 { display: none; }
   .px-card { width: 62vw; }
-  .px-row.r1 { transform: translateX(calc(-40vw + var(--x, 0px))); }
+  .px-row.r1 { transform: translateX(calc(-130vw + var(--x, 0px))); }
   .px-row.r2 { transform: translateX(calc(-10vw - var(--x, 0px))); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -33,6 +34,7 @@ a.px-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .px-stage { transform: none; opacity: 1; }
   .px-row { width: auto; flex-wrap: wrap; transform: none !important; padding: 0 max(4vw, 18px); }
   .px-row.r3 { display: none; }
+  .px-row [aria-hidden="true"] { display: none; }
   .px-card { width: calc((100% - 3 * 16px) / 4); min-width: 160px; }
 }
 .px + .hb-min { padding-top: clamp(72px, 9vw, 120px); }
