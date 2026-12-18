@@ -15,7 +15,8 @@ body.tb {
 /* 머리글: 평소에는 흰 바탕 + True Blue 로고 */
 .tb .top { transition: background-color .25s ease, box-shadow .25s ease; }
 .tb .brand .logo { color: var(--tb); }
-.tb .gnb > li > a:hover, .tb .gnb > li.on > a { color: var(--tb); }
+.tb .gnb > li > a:hover, .tb .gnb > li.on > a, .tb .gnb > li.open .gnb-t, .tb .gnb > li.on .gnb-t, .tb .gnb > li.sel .gnb-t, .tb .gnb-t:hover { color: var(--tb); }
+.tb .top.on-hero:not(.open) .gnb-t:hover { color: #fff; }
 .tb .top-campus { background: var(--act); }
 .tb .top-campus:hover { background: var(--act-h); }
 .tb .top-first { box-shadow: inset 0 0 0 1.5px var(--act); color: var(--act) !important; }
@@ -25,6 +26,8 @@ body.tb {
 .tb .top.on-hero:not(.open) { background: transparent; box-shadow: none; }
 .tb .top.on-hero:not(.open) .brand .logo,
 .tb .top.on-hero:not(.open) .brand-t b,
+.tb .top.on-hero:not(.open),
+.tb .top.on-hero:not(.open) .gnb-t,
 .tb .top.on-hero:not(.open) .gnb > li > a,
 .tb .top.on-hero:not(.open) .burger { color: #fff; }
 .tb .top.on-hero:not(.open) .brand-t { border-left-color: rgba(255, 255, 255, .35); }
