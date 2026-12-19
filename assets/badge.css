@@ -2,16 +2,16 @@
 .bd{margin-top:clamp(72px,8vw,112px);background:var(--a-soft);scroll-margin-top:80px}
 .bd-in{max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) max(4vw,18px)}
 .bd-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
-.ab .bd-head h2{font-weight:800;font-size:clamp(28px,3vw,42px);line-height:1.3;letter-spacing:-.04em;word-break:keep-all}
-.bd-head p{font-size:17px;line-height:1.8;color:var(--a-2);max-width:34em;word-break:keep-all}
+.ab .bd-head h2{font-weight:800;font-size:var(--t-section);line-height:1.3;letter-spacing:var(--ls-head);word-break:keep-all}
+.bd-head p{font-size:var(--t-body);line-height:1.8;color:var(--a-2);max-width:34em;word-break:keep-all}
 .bd-grid{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
 .bd-stage{position:sticky;top:154px;margin:0;padding:clamp(24px,3vw,40px) 24px 24px;border-radius:12px;background:#eef2f8;color:#16181d;text-align:center;--bd:#27509b;--hi:#ffc93c}
 .bd-stage svg{display:block;width:min(100%,300px);height:auto;margin:0 auto;overflow:visible}
-.bd-kw{min-height:2.9em;margin-top:20px;display:grid;place-items:center;font:700 clamp(19px,1.8vw,24px)/1.45 var(--sans);letter-spacing:-.03em;word-break:keep-all}
+.bd-kw{min-height:2.9em;margin-top:20px;display:grid;place-items:center;font:700 var(--t-item)/1.45 var(--sans);letter-spacing:var(--ls-mid);word-break:keep-all}
 .bd-kw span{grid-area:1/1;opacity:0;transition:opacity .45s}
 .bd[data-step="0"] .bd-kw [data-k="0"],.bd[data-step="1"] .bd-kw [data-k="1"],.bd[data-step="2"] .bd-kw [data-k="2"],.bd[data-step="3"] .bd-kw [data-k="3"],.bd[data-step="4"] .bd-kw [data-k="4"],.bd[data-step="5"] .bd-kw [data-k="5"],.bd[data-step="6"] .bd-kw [data-k="6"],.bd[data-step="7"] .bd-kw [data-k="7"]{opacity:1}
-.bd-kw [data-k="0"]{font-weight:500;font-size:15px;color:#646b76}
-.bd-ctl{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px #c5cfdf;color:#16181d;font:600 14.5px var(--sans);cursor:pointer}
+.bd-kw [data-k="0"]{font-weight:500;font-size:var(--t-aux);color:#646b76}
+.bd-ctl{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px #c5cfdf;color:#16181d;font:500 var(--t-aux) var(--sans);cursor:pointer}
 .bd-ctl:hover{background:#e2e8f2}
 .bd-ctl svg{width:14px;height:14px;margin:0}
 .bd-ctl .i-pause,.bd.playing .bd-ctl .i-play{display:none}
@@ -19,8 +19,8 @@
 
 .bd-rows{border-top:1px solid var(--a-ink)}
 .bd-row{position:relative;display:block;width:100%;padding:22px 0;border:0;border-bottom:1px solid var(--a-line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.bd-row b{display:block;font:700 clamp(19px,1.75vw,23px)/1.45 var(--sans);letter-spacing:-.03em;color:var(--a-ink)}
-.bd-row span{display:block;margin-top:6px;font-size:16.5px;line-height:1.75;color:var(--a-2);max-width:34em;word-break:keep-all}
+.bd-row b{display:block;font:700 var(--t-item)/1.45 var(--sans);letter-spacing:var(--ls-mid);color:var(--a-ink)}
+.bd-row span{display:block;margin-top:6px;font-size:var(--t-body);line-height:1.75;color:var(--a-2);max-width:34em;word-break:keep-all}
 .bd-row::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--a-blue)}
 .bd-row[aria-pressed=true]::before{width:100%}
 .bd-row[aria-pressed=true] b{color:var(--a-blue)}
@@ -28,7 +28,7 @@
 .bd.playing .bd-row[aria-pressed=true]::before{animation:bdbar var(--bd-dur,5.5s) linear both}
 .bd-row:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .bd-row:focus-visible,.bd-ctl:focus-visible{outline:2px solid var(--a-blue);outline-offset:3px}
-.bd-src{margin-top:20px;font-size:13.5px;color:var(--a-2)}
+.bd-src{margin-top:20px;font-size:var(--t-small);color:var(--a-2)}
 @keyframes bdbar{from{width:0}to{width:100%}}
 
 /* ── 배지 그림 ── */
@@ -95,7 +95,7 @@
   .bd-head p{margin-top:16px}
   .bd-stage{top:var(--bd-top,116px);z-index:2;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:16px;padding:12px 16px;border-radius:0 0 12px 12px;margin:0 calc(-1*max(4vw,18px));text-align:left;box-shadow:0 8px 20px rgba(16,30,60,.1)}
   .bd-stage svg{width:96px}
-  .bd-kw{margin-top:0;min-height:0;place-items:center start;font-size:18px}
+  .bd-kw{margin-top:0;min-height:0;place-items:center start;font-size:var(--t-item)}
   .bd-ctl{display:none}
   .bd-rows{margin-top:24px}
   .bd-row{padding:26px 0}
@@ -125,16 +125,16 @@
 .bd-logo .lg path{fill:currentColor;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:50% 100%}
 .bd-logo[data-step="1"] .lg path:not(.l1),.bd-logo[data-step="2"] .lg path:not(.l2),.bd-logo[data-step="3"] .lg path:not(.l3){opacity:.14}
 .bd-logo[data-step="1"] .l1,.bd-logo[data-step="2"] .l2,.bd-logo[data-step="3"] .l3{transform:translateY(-6%)}
-.bd-logo .lg-full{margin-top:18px;font:600 15px var(--sans);letter-spacing:.01em;color:var(--a-2)}
+.bd-logo .lg-full{margin-top:18px;font:500 var(--t-aux) var(--sans);letter-spacing:.01em;color:var(--a-2)}
 .bd-logo .lg-full i{font-style:normal;transition:color .45s}
 .bd-logo[data-step="1"] .lg-full .w1,.bd-logo[data-step="2"] .lg-full .w2,.bd-logo[data-step="3"] .lg-full .w3,.bd-logo[data-step="4"] .lg-full i{color:var(--a-blue)}
 
 /* 학신가: 악보 사진과 영상 버튼 */
 .bd-song .bd-stage img{display:block;width:min(100%,280px);height:auto;margin:0 auto;box-shadow:0 10px 30px rgba(20,16,10,.16)}
-.bd-song .bd-play{margin-top:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--a-blue);color:var(--a-bg);font:600 14.5px var(--sans);text-decoration:none}
+.bd-song .bd-play{margin-top:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--a-blue);color:var(--a-bg);font:500 var(--t-aux) var(--sans);text-decoration:none}
 .bd-song .bd-play:hover{background:var(--a-blue-h)}
 .bd-song .bd-play svg{width:14px;height:14px}
-.bd-song figcaption{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--a-2)}
+.bd-song figcaption{margin-top:12px;font-size:var(--t-small);line-height:1.6;color:var(--a-2)}
 
 @media (max-width:900px){
   .bd-logo .bd-stage{padding-top:12px;grid-template-columns:120px minmax(0,1fr)}

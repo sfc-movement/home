@@ -1,18 +1,18 @@
 .hb-media[hidden],.md-yt[hidden],.md-ig[hidden]{display:none}
 .md-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,64px);align-items:start}
 .md-yt,.md-ig{display:flex;flex-direction:column;min-width:0}
-.md-cols h3{margin:0 0 14px;font:700 20px/1.3 var(--sans)}
+.md-cols h3{margin:0 0 14px;font:700 var(--t-item)/1.3 var(--sans)}
 .md-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--a-soft);transition:box-shadow .18s ease}
 .md-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .md-main{display:block}
 .md-main:hover .md-thumb,.md-grid a:hover{box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
-.md-main b{display:block;margin-top:14px;font:600 18px/1.45 var(--sans);color:var(--a-ink)}
+.md-main b{display:block;margin-top:14px;font:700 var(--t-item)/1.45 var(--sans);color:var(--a-ink)}
 .md-main:hover b{text-decoration:underline;text-underline-offset:4px}
-.md-main time{display:block;margin-top:4px;font-size:14px;color:var(--a-2);font-variant-numeric:tabular-nums}
+.md-main time{display:block;margin-top:4px;font-size:var(--t-small);color:var(--a-2);font-variant-numeric:tabular-nums}
 .md-list{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--a-line)}
 .md-list a{display:flex;align-items:baseline;column-gap:16px;padding:14px 0;border-bottom:1px solid var(--a-line)}
-.md-list time{font-size:14px;color:var(--a-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.md-list span{flex:1;min-width:0;font:600 16px/1.5 var(--sans);color:var(--a-ink)}
+.md-list time{font-size:var(--t-small);color:var(--a-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.md-list span{flex:1;min-width:0;font:700 var(--t-body)/1.5 var(--sans);color:var(--a-ink)}
 .md-list a:hover span{text-decoration:underline;text-underline-offset:4px}
 .md-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .md-grid li{aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--a-soft)}
@@ -21,7 +21,7 @@
 .md-cols .news-more{margin-left:0;margin-top:24px;align-self:flex-start}
 @media (max-width:900px){
   .md-cols{grid-template-columns:minmax(0,1fr);row-gap:48px}
-  .md-main b{font-size:17px}
+  .md-main b{font-size:var(--t-body)}
   .md-grid{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){.md-thumb,.md-grid a{transition:none}}
