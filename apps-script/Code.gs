@@ -38,7 +38,7 @@ const SETTING_ROWS = [
   ['유튜브 상태', '', ''],
   ['인스타 상태', '', ''],
   ['인스타 키 만료 예정', '', ''],
-  ['홈페이지 연결 주소', '', '배포 뒤 웹 앱 주소가 여기 표시됩니다']
+  ['홈페이지 연결 주소', '', '배포 관리에 나오는 웹 앱 주소(/exec로 끝남)를 적어 둡니다']
 ];
 
 const GUIDE_LINES = [
@@ -528,9 +528,8 @@ function alert_(message) {
 }
 
 function showStatus() {
-  let url = '';
-  try { url = ScriptApp.getService().getUrl() || ''; } catch (err) { url = ''; }
-  if (url) setStatus_('홈페이지 연결 주소', url);
+  // '홈페이지 연결 주소'는 배포 관리에 나오는 웹 앱 주소를 사람이 적어 둔다.
+  // ScriptApp.getService().getUrl()은 배포 주소가 아닌 테스트 주소를 줄 때가 있어 쓰지 않는다.
   const lines = ['마지막 갱신', '유튜브 상태', '인스타 상태', '인스타 키 만료 예정', '홈페이지 연결 주소'].map(function (k) {
     return k + ': ' + (getSetting_(k) || '-');
   });
