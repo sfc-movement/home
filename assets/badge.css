@@ -5,14 +5,14 @@
 .ab .bd-head h2{font-weight:800;font-size:clamp(28px,3vw,42px);line-height:1.3;letter-spacing:-.04em;word-break:keep-all}
 .bd-head p{font-size:17px;line-height:1.8;color:var(--a-2);max-width:34em;word-break:keep-all}
 .bd-grid{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
-.bd-stage{position:sticky;top:154px;margin:0;padding:clamp(24px,3vw,40px) 24px 24px;border-radius:12px;background:#f3f1fa;color:#1b1340;text-align:center;--bd:#28106c;--hi:#ffc93c}
+.bd-stage{position:sticky;top:154px;margin:0;padding:clamp(24px,3vw,40px) 24px 24px;border-radius:12px;background:#eef2f8;color:#16181d;text-align:center;--bd:#27509b;--hi:#ffc93c}
 .bd-stage svg{display:block;width:min(100%,300px);height:auto;margin:0 auto;overflow:visible}
 .bd-kw{min-height:2.9em;margin-top:20px;display:grid;place-items:center;font:700 clamp(19px,1.8vw,24px)/1.45 var(--sans);letter-spacing:-.03em;word-break:keep-all}
 .bd-kw span{grid-area:1/1;opacity:0;transition:opacity .45s}
 .bd[data-step="0"] .bd-kw [data-k="0"],.bd[data-step="1"] .bd-kw [data-k="1"],.bd[data-step="2"] .bd-kw [data-k="2"],.bd[data-step="3"] .bd-kw [data-k="3"],.bd[data-step="4"] .bd-kw [data-k="4"],.bd[data-step="5"] .bd-kw [data-k="5"],.bd[data-step="6"] .bd-kw [data-k="6"],.bd[data-step="7"] .bd-kw [data-k="7"]{opacity:1}
-.bd-kw [data-k="0"]{font-weight:500;font-size:15px;color:#55507a}
-.bd-ctl{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px #c9c4e2;color:#1b1340;font:600 14.5px var(--sans);cursor:pointer}
-.bd-ctl:hover{background:#e7e3f5}
+.bd-kw [data-k="0"]{font-weight:500;font-size:15px;color:#646b76}
+.bd-ctl{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px #c5cfdf;color:#16181d;font:600 14.5px var(--sans);cursor:pointer}
+.bd-ctl:hover{background:#e2e8f2}
 .bd-ctl svg{width:14px;height:14px;margin:0}
 .bd-ctl .i-pause,.bd.playing .bd-ctl .i-play{display:none}
 .bd.playing .bd-ctl .i-pause{display:block}
@@ -35,7 +35,7 @@
 .bd-art *{transition:opacity .5s,fill .5s}
 .bd-art .ring,.bd-art .field{fill:var(--bd)}
 .bd-art .band,.bd-art .lt,.bd-art .ht,.bd-art .hd{fill:#fff}
-.bd-art .fg{fill:#6f5bd6;opacity:0}
+.bd-art .fg{fill:#5c86cf;opacity:0}
 .bd-art .ov{fill:none;opacity:0}
 .bd-art .o-out{stroke:var(--hi);stroke-width:3.2;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:1}
 .bd-art .o-nib{stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
@@ -74,7 +74,7 @@
 .bd[data-step="5"] .band{opacity:.3}
 .bd[data-step="5"] .o-sweep{opacity:1;animation:bdsweep 1.9s .3s cubic-bezier(.3,0,.3,1) both}
 @keyframes bdsweep{from{transform:translateX(-340px)}to{transform:translateX(340px)}}
-.bd[data-step="5"] .field,.bd[data-step="5"] .ring{fill:#3519ad}
+.bd[data-step="5"] .field,.bd[data-step="5"] .ring{fill:#2f66c4}
 /* 6 흰 심장 */
 .bd[data-step="6"] .lt,.bd[data-step="6"] .hd{opacity:.2}
 .bd[data-step="6"] .band{opacity:.45}
@@ -93,7 +93,7 @@
 @media (max-width:900px){
   .bd-head,.bd-grid{grid-template-columns:minmax(0,1fr)}
   .bd-head p{margin-top:16px}
-  .bd-stage{top:var(--bd-top,116px);z-index:2;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:16px;padding:12px 16px;border-radius:0 0 12px 12px;margin:0 calc(-1*max(4vw,18px));text-align:left;box-shadow:0 8px 20px rgba(20,16,60,.1)}
+  .bd-stage{top:var(--bd-top,116px);z-index:2;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:16px;padding:12px 16px;border-radius:0 0 12px 12px;margin:0 calc(-1*max(4vw,18px));text-align:left;box-shadow:0 8px 20px rgba(16,30,60,.1)}
   .bd-stage svg{width:96px}
   .bd-kw{margin-top:0;min-height:0;place-items:center start;font-size:18px}
   .bd-ctl{display:none}
@@ -117,7 +117,7 @@
 .bd-plain .bd-stage{background:var(--a-soft);color:var(--a-ink)}
 .bd-plain .bd-kw [data-k="0"]{color:var(--a-2)}
 .bd-src{grid-column:2}
-@media (max-width:900px){.bd-src{grid-column:1}.bd-plain .bd-stage{box-shadow:0 8px 20px rgba(20,16,60,.08)}}
+@media (max-width:900px){.bd-src{grid-column:1}.bd-plain .bd-stage{box-shadow:0 8px 20px rgba(16,30,60,.08)}}
 
 /* 로고: 고른 글자만 남기고 나머지는 흐리게 */
 .bd-logo .bd-stage{padding-top:clamp(48px,6vw,80px)}
