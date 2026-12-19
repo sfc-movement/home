@@ -21,6 +21,8 @@
 .ap-card{margin-top:40px;padding:clamp(24px,5vw,36px);border-radius:18px;background:var(--a-bg);scroll-margin-top:96px}
 .ap .ap-card h2{font-weight:800;font-size:24px;letter-spacing:-.04em}
 .ap-card .desc{margin-top:8px;font-size:15.5px;line-height:1.7;color:var(--a-2)}
+.ap-card .ap-youth{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--a-soft);font-size:14.5px;line-height:1.6;color:var(--a-ink);word-break:keep-all}
+.ap-card .ap-youth a{white-space:nowrap;color:var(--a-blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .ap-f{display:block;margin-top:20px;font:600 15px var(--sans)}
 .ap-f span{color:light-dark(#c2321f,#ff8a7a)}
 .ap-in{display:block;width:100%;margin-top:8px;min-height:50px;padding:12px 14px;border:1px solid var(--a-line);border-radius:10px;background:var(--a-bg);color:var(--a-ink);font:400 16px var(--sans)}
