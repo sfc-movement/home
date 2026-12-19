@@ -101,11 +101,11 @@
 
 ## Day 5 — 코드 정리 · 접근성 · 최종 전수 점검
 
-- [ ] **5-1** `[바로 가능]` **미사용 자산 및 중복 CSS 정리**
+- [x] **5-1** `[바로 가능]` **미사용 자산 및 중복 CSS 정리** (완료: 2026-12-19, Antigravity — 미사용 `assets/home.css`·`hero.js`·`reel.js` 삭제, `home-b.css` 구 시안 죽은 규칙 제거 20.5KB→9.2KB 경량화, `org.html` 학생조직 버튼을 `CLAUDE.md` 원칙에 맞춰 `students.html`·`cyam/union-members.html`·`soon.html?t=churchunion`으로 동기화)
   - 내용: 미사용 파일(`assets/home.css`, `assets/hero.js`, `assets/reel.js` 등) 제거, `site.css`·`about.css`·`home-b.css` 사이 중복·덮어쓰기 규칙 정돈(정적 HTML·CSS·JS 구조 유지).
-  - 대상: `assets/`
-- [ ] **5-2** `[바로 가능]` **12개 페이지 공통 머리글·바닥글 일치 검사**
-  - 내용: 전체 12개 `.html`의 `<header>`, `<footer>`, 캐시 쿼리(`?v=`), `data-menu` 불일치 0건 검증.
+  - 대상: `assets/`, `org.html`
+- [x] **5-2** `[바로 가능]` **15개 페이지 공통 머리글·바닥글 일치 검사** (완료: 2026-12-19, Antigravity — `students*.html`·`soon.html` 포함 15개 루트 `.html` 헤더·푸터·자산 쿼리·OG 메타·내부 링크·자산 경로 불일치 0건 검증)
+  - 내용: 전체 15개 `.html`의 `<header>`, `<footer>`, 캐시 쿼리(`?v=`), `data-menu`, OG 메타 불일치 0건 검증.
   - 대상: 전체 루트 `.html`
-- [ ] **5-3** `[바로 가능]` **최종 전수 QA**
-  - 내용: 전체 12개 페이지 PC(1440px)·모바일(390px), 라이트·다크 모드 글자 대비(WCAG AA 4.5:1), 내·외부 링크 및 가입 신청 폼 동작 최종 확인.
+- [x] **5-3** `[바로 가능]` **최종 전수 QA** (완료: 2026-12-19, Antigravity — PC 1440px·모바일 390px 가로 넘침·콘솔·404 0건 확인, 다크 모드 `.fbk` 모달/`fbk-copytext` 배경 및 `apply.css` 오류 텍스트 대비 보강)
+  - 내용: 전체 15개 페이지 PC(1440px)·모바일(390px), 라이트·다크 모드 글자 대비(WCAG AA 4.5:1), 내·외부 링크 및 가입 신청 폼 동작 최종 확인.
