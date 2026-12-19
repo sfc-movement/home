@@ -319,15 +319,16 @@ html{scroll-padding-top:152px}
 @media (min-width:1081px){.map{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .foot .who b{display:block;margin-bottom:2px}
 
-/* 역사 타임라인(PC): 연도가 각 항목 옆에 붙어 내용과 함께 움직인다 */
+/* 역사 타임라인(PC): 연도가 각 항목 옆에 붙어 내용과 함께 움직인다(넓은 사진 줄은 침범하지 않음) */
 @media (min-width:901px){
   .ab-tl .tl-year{display:none}
   .ab-tl .tl-list{grid-column:1/-1}
   .ab-tl .ev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
   .ab-tl .ev>*{grid-column:2}
-  .ab-tl .ev>.ev-y{grid-column:1;grid-row:1/span 30;position:sticky;top:150px;width:auto;height:auto;overflow:visible;clip:auto;margin:0;
+  .ab-tl .ev>.ev-side{grid-column:1;align-self:stretch;min-width:0}
+  .ab-tl .ev-side .ev-y{position:sticky;top:150px;width:auto;height:auto;overflow:visible;clip:auto;margin:0;
     font-weight:800;font-size:min(88px,6.2vw);line-height:.95;letter-spacing:var(--ls-head);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--a-ink)}
-  .ab-tl .ev>h3{margin-top:6px}
+  .ab-tl .ev-body>h3{margin-top:6px}
 }
 
 /* 역사: 한 항목에 사진 두 장(사진 + 문서) */
