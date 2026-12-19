@@ -17,6 +17,7 @@
 | `assets/site.css` · `assets/about.css` · `assets/home-b.css` | 공통 레이아웃·시안 B 본문·메인 스타일 (그 외 페이지별 CSS/JS는 `assets/` 참고) |
 | `assets/feedback.js` | 우측 하단 '개선 제안' 버튼 (공통 Google Apps Script `'공식홈페이지'` 구분 시트 저장·메일 알림, 실패 시 복사·이메일 안내) |
 | `assets/fonts/` · `assets/img/` · `assets/audio/` | 자체 호스팅 글꼴·이미지·역사 필름 배경음 |
+| `apps-script/` | 공지·언론 보도 시트와 유튜브·인스타 새 게시물을 모아 홈페이지에 JSON으로 넘기는 Apps Script(`Code.gs`)와 설정 안내(`README.md`). 코드를 고치면 시트의 Apps Script 편집기에 다시 붙여넣고 '배포 관리 → 새 버전'으로 올린다(주소 유지) |
 | `TASKS.md` | 리뉴얼 단계별 과업 체크리스트 (Claude·Antigravity가 완료 항목을 함께 체크) |
 
 - 참고: `assets/site.js` 상단에 `build.py` 주석이 남아 있으나 현재 이 저장소에는 별도 빌드 스크립트가 없다. 루트 `.html`과 `assets/`를 직접 수정한다(추후 빌드 도구를 도입하면 이 지침을 갱신한다).
