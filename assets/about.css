@@ -479,7 +479,9 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 /* 넓은 사진(B안): 묶음 글 아래 사진을 콘텐츠 폭 전체로 */
 /* 왼쪽 이름표: 오른쪽 글이 길면 읽는 동안 따라 내려와 왼쪽 칸이 비지 않게 한다(넓은 사진 줄은 침범하지 않음) */
 .mn-sec .mn-name{position:static}
-@media (min-width:901px){.mn-sec .mn-name{position:sticky;top:170px;align-self:start}}
+/* 이름표를 왼쪽 칸 상자(.mn-side) 안에서만 따라 내려오게 해서, 아래 넓은 사진 줄에 닿기 전에 멈춘다 */
+.mn-side{grid-column:1;align-self:stretch;min-width:0}
+@media (min-width:901px){.mn-side .mn-name{position:sticky;top:170px}}
 /* 리듬: 같은 성격 구간끼리는 촘촘하게, 표지 바로 아래는 덜 띄운다 */
 .mn-sec+.mn-sec{padding-top:var(--sp-block)}
 .ab-hero+.ab-sec,.ab-hero+.mn-sec{padding-top:var(--sp-page-top)}
