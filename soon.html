@@ -64,7 +64,7 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=b17"></script>
+<script src="assets/site.js?v=b18"></script>
 <script src="assets/feedback.js?v=2"></script>
 <script>
 (() => {
@@ -73,7 +73,12 @@
     church:   ["교회 사역",     "ministry.html#church"],
     mission:  ["해외선교 사역", "ministry.html#mission"],
     unity:    ["통일 사역",     "ministry.html#mission"],
-    training: ["양육·훈련",     "ministry.html#training"]
+    training: ["양육·훈련",     "ministry.html#training"],
+    churchunion: ["교회연합", "students.html", {
+      parent: ["학생조직", "students.html"],
+      back: "전국학생신앙운동 소개로 돌아가기",
+      desc: "교회연합 소개는 교회청소년사역부 홈페이지가 열리면 그곳에서 안내합니다. 준비가 마치는 대로 바로 연결해 드리겠습니다."
+    }]
   };
   const k = new URLSearchParams(location.search).get("t");
   const item = MAP[k];
@@ -84,6 +89,12 @@
 준비하고 있습니다`;
   document.getElementById("soonTitle").style.whiteSpace = "pre-line";
   document.getElementById("soonBack").href = item[1];
+  const o = item[2];
+  if (o) {
+    if (o.parent) { const a = document.querySelector(".ab-crumb a[href='ministry.html']"); if (a) { a.textContent = o.parent[0]; a.href = o.parent[1]; } }
+    if (o.back) document.getElementById("soonBack").textContent = o.back;
+    if (o.desc) document.getElementById("soonDesc").textContent = o.desc;
+  }
 })();
 </script>
 </body>
