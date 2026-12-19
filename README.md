@@ -21,6 +21,7 @@ SFC 학생신앙운동 공식 홈페이지 리뉴얼 시안입니다. 여러 곳
 | join.html | 함께하기 |
 | apply.html | 가입 신청하기 |
 | sponsor.html | 후원 |
+| soon.html | 개편 준비 중 안내 |
 
 ## 개선 제안 버튼
 

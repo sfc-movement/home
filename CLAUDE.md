@@ -12,6 +12,7 @@
 | `first.html` · `history.html` · `vision.html` · `identity.html` · `org.html` | SFC 소개 (처음이라면·역사 스크롤 필름·비전·정체성·조직) |
 | `ministry.html` · `vision-trip.html` · `apsionary.html` | 사역·비전트립·엡셔너리 |
 | `join.html` · `apply.html` · `sponsor.html` | 함께하기·가입 신청하기·후원 |
+| `soon.html` | 아직 개편 전인 사역 하위 페이지용 준비 중 안내 (`?t=youth/church/mission/unity/training`) |
 | `about.html` | 예전 `about.html#...` 해시를 각 소개 페이지로 보내는 리다이렉트 |
 | `assets/site.js` | 상단 메뉴·서랍 메뉴·바닥 사이트맵(`MENU`)과 외부 링크 새 창 처리 |
 | `assets/site.css` · `assets/about.css` · `assets/home-b.css` | 공통 레이아웃·시안 B 본문·메인 스타일 (그 외 페이지별 CSS/JS는 `assets/` 참고) |
@@ -21,7 +22,7 @@
 | `TASKS.md` | 리뉴얼 단계별 과업 체크리스트 (Claude·Antigravity가 완료 항목을 함께 체크) |
 
 - 참고: `assets/site.js` 상단에 `build.py` 주석이 남아 있으나 현재 이 저장소에는 별도 빌드 스크립트가 없다. 루트 `.html`과 `assets/`를 직접 수정한다(추후 빌드 도구를 도입하면 이 지침을 갱신한다).
-- 공통 머리글(`<header class="top">`)과 바닥글(`<footer class="foot">`)이 각 루트 `.html`에 들어 있으므로, 머리글·바닥글이나 캐시 무효화 쿼리(`?v=...`)를 바꿀 때는 12개 페이지(`about.html` 제외)를 함께 맞춘다.
+- 공통 머리글(`<header class="top">`)과 바닥글(`<footer class="foot">`)이 각 루트 `.html`에 들어 있으므로, 머리글·바닥글이나 캐시 무효화 쿼리(`?v=...`)를 바꿀 때는 13개 페이지(`about.html` 제외, `soon.html` 포함)를 함께 맞춘다.
 - 작업 순서: `git pull --rebase` → 수정 → 로컬 미리보기(`python3 -m http.server`) 및 브라우저(390px·1440px) 확인 → `git pull --rebase` → 커밋·푸시(1~2분 뒤 반영).
 
 ## 합의된 원칙

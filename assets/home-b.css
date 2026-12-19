@@ -284,7 +284,9 @@
 .hc-bg img{object-position:var(--pos,50% 50%)}
 
 /* 이음: 칸은 모두 옅은 회색으로 통일하고, 채널 색은 로고 안에만 남긴다 */
-.ab a.go-home,.ab a.go-yt,.ab a.go-ig,.ab a.go-blog,.ab a.go-zine,.ab a.go-tstory,.ab a.go-cyam,.ab a.go-field,.ab a.go-alum{background:#f3f5f8;color:#16181d;box-shadow:none}
+.ab a.go-campus,.ab a.go-conf,.ab a.go-home,.ab a.go-yt,.ab a.go-ig,.ab a.go-blog,.ab a.go-zine,.ab a.go-tstory,.ab a.go-cyam,.ab a.go-field,.ab a.go-alum{background:#f3f5f8;color:#16181d;box-shadow:none}
+.ic-badge{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#27509b;color:#fff}
+.ic-badge svg{width:20px;height:20px}
 .ab a.go:hover{background:#fff;box-shadow:inset 0 0 0 1.5px #d5dbe6,0 10px 24px -16px rgba(0,0,0,.35)}
 .go-t small{opacity:1;color:#646b76}
 .go-app .go-t b{color:#fff}
