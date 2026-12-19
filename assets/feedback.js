@@ -21,6 +21,20 @@
   fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>개선 제안</span>';
   document.body.append(fab);
 
+  // 모바일: 아래로 내려 읽는 동안에는 숨기고, 위로 올리거나 맨 위·맨 아래에 닿으면 다시 보인다
+  const narrow = matchMedia('(max-width:640px)');
+  let lastY = scrollY, ticking = false;
+  const sync = () => {
+    ticking = false;
+    const y = scrollY, dy = y - lastY;
+    const nearEdge = y < 120 || innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (!narrow.matches || nearEdge || dy < -6 || document.activeElement === fab) fab.classList.remove('is-hid');
+    else if (dy > 6) fab.classList.add('is-hid');
+    if (Math.abs(dy) > 6) lastY = y;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+  fab.addEventListener('focus', () => fab.classList.remove('is-hid'));
+
   const dlg = document.createElement('dialog');
   dlg.className = 'fbk'; dlg.setAttribute('aria-labelledby', 'fbk-h');
   dlg.innerHTML = `
