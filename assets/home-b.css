@@ -130,13 +130,16 @@
 .ab .app-dl a:hover{background:#dfe5f5}
 .app-dl svg{width:18px;height:18px}
 
+@media (max-width:1080px){
+  .go-5{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media (max-width:900px){
   .go-grid,.go-4,.go-5{grid-template-columns:repeat(2,minmax(0,1fr))}
   .go-grid li.go-wide,.go-5 li:last-child{grid-column:1/-1}
   .go-app{padding:18px}
   .ab a.go{min-height:132px;padding:18px;gap:20px}
-  .go-5 li:last-child a.go{flex-direction:row;align-items:center;justify-content:space-between;min-height:0;padding:18px 20px;gap:16px}
-  .go-5 li:last-child .go-t{min-height:0;text-align:right}
+  .go-5 li:last-child a.go{flex-direction:row;align-items:center;justify-content:flex-start;min-height:0;padding:18px 20px;gap:16px}
+  .go-5 li:last-child .go-t{min-height:0;text-align:left}
   .ic-cyam-img{height:16px}
 }
 @media (prefers-reduced-motion:reduce){.ab a.go{transition:none}.ab a.go:hover{transform:none}}

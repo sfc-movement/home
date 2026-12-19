@@ -316,7 +316,7 @@ html{scroll-padding-top:152px}
 @media (max-width:1080px){.top-campus+.burger{margin-left:0}}
 
 /* 바닥 사이트맵: 메뉴 6개를 한 줄에 */
-@media (min-width:1081px){.map{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (min-width:1081px){.map{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .foot .who b{display:block;margin-bottom:2px}
 
 /* 역사 타임라인(PC): 연도가 각 항목 옆에 붙어 내용과 함께 움직인다 */
@@ -491,8 +491,8 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
   .ab-hero:not(:has(>.ab-photo)) .in:has(>.ab-lead:not(.aps-lead)){display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:clamp(32px,5vw,80px)}
   .ab-hero:not(:has(>.ab-photo)) .in:has(>.ab-lead:not(.aps-lead))>.ab-crumb{flex:0 0 100%}
   .ab-hero:not(:has(>.ab-photo)) .in:has(>.ab-lead:not(.aps-lead))>h1{flex:0 0 auto}
-  .ab-hero:not(:has(>.ab-photo)) .in>.ab-lead:not(.aps-lead){display:block;flex:1 1 22em;max-width:34em;margin:var(--sp-6) 0 0 auto;padding-bottom:.35em}
-  .ab-hero:not(:has(>.ab-photo)) .in>.ab-lead:not(.aps-lead) p{max-width:none}
+  .ab-hero:not(:has(>.ab-photo)) .in>.ab-lead:not(.aps-lead){display:block;flex:0 0 calc((100% - clamp(32px,5vw,80px)) * 7 / 12);max-width:calc((100% - clamp(32px,5vw,80px)) * 7 / 12);margin:var(--sp-6) 0 0 auto;padding-bottom:.35em}
+  .ab-hero:not(:has(>.ab-photo)) .in>.ab-lead:not(.aps-lead) p{max-width:34em}
 }
 .mn-wide{grid-column:1/-1!important;margin:clamp(36px,4vw,56px) 0 0!important}
 .mn-wide img{display:block;width:100%;height:auto;aspect-ratio:21/9!important;object-fit:cover;object-position:var(--pos,50% 50%);border-radius:var(--r-1)}
@@ -509,9 +509,8 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 .brand .brand-badge{display:block;height:40px;width:auto;margin-right:-2px;flex:none}
 @media (max-width:760px){.brand .brand-badge{height:32px}}
 @media (max-width:480px){.brand .brand-badge{height:28px;margin-right:-1px}}
-/* 배지·새 로고·단체명의 윗줄을 맞춘다(가운데 맞춤이면 키 작은 새 로고가 아래로 처짐). PC는 새 로고를 오른쪽 글자 묶음 높이로 */
-.brand{align-items:flex-start}
-@media (min-width:761px){.brand-t{margin-top:-1px}.brand .logo{width:116px}}
+/* PC(761px 이상)는 배지·새 로고·단체명 윗줄을 맞추고 새 로고를 글자 묶음 높이로, 모바일(760px 이하)은 세로 가운데 맞춤 */
+@media (min-width:761px){.brand{align-items:flex-start}.brand-t{margin-top:-1px}.brand .logo{width:116px}}
 
 /* 다음 이야기: 다음 페이지 이름·한 줄 소개·사진을 묶은 카드 + SFC 소개 전체 목차 */
 .nx-wrap .in{padding-top:var(--sp-block);padding-bottom:var(--sp-page-top)}

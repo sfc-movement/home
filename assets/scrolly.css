@@ -21,7 +21,8 @@
 .yr-p{padding:0 16px 0 0;border-top:5px solid var(--a-ink);margin-right:4px}
 .yr-p:nth-child(even){border-top-color:var(--a-blue)}
 .ab .yr-p h3{margin-top:16px;font-weight:800;font-size:var(--t-sub);letter-spacing:var(--ls-head)}
-.yr-when{margin-top:4px;font-size:var(--t-aux);font-weight:500;color:var(--a-2);font-variant-numeric:tabular-nums}
+.yr-when{margin-top:4px;font-size:var(--t-aux);font-weight:500;line-height:1.5;color:var(--a-2);font-variant-numeric:tabular-nums}
+@media (min-width:901px){.yr-when{min-height:3em}}
 .yr-p ul{margin-top:16px}
 .ab .yr-p li a{display:block;padding:12px 0;border-top:1px solid var(--a-line)}
 .yr-p li b{display:block;font-weight:700;font-size:var(--t-body);letter-spacing:var(--ls-mid);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--a-line)}
@@ -31,6 +32,7 @@
 @media (max-width:900px){
   .yr-ruler{display:none}
   .yr-panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 16px}
+  .yr-p{padding-right:0;margin-right:0}
 }
 @media (max-width:640px){.yr-panels{grid-template-columns:minmax(0,1fr)}}
 .ab .yr-note a{text-decoration:underline;text-underline-offset:3px;color:var(--a-ink);font-weight:700}
