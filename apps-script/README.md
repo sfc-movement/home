@@ -1,5 +1,9 @@
 # 홈페이지 소식 연결 (Apps Script)
 
+- 시트: 간사님 개인 구글 계정의 `SFC 홈페이지 소식` (Apps Script 프로젝트 `SFC 홈페이지 소식 연결`)
+- 웹 앱 주소: `https://script.google.com/macros/s/AKfycbzoGk8LndBSLRUBHLBQsqJDXdLiVTDPoiOGsdOzSmSmF1SHvb46lAvn0kut5LHV8rDpDw/exec` (홈페이지 `assets/news.js`가 사용)
+- 공지가 메인에 나가려면 링크가 꼭 있어야 합니다.
+
 공지·언론 보도는 구글 시트에서, 유튜브·인스타그램 새 게시물은 각 채널에서 자동으로 모아 홈페이지로 넘겨주는 스크립트입니다.
 개선 제안 버튼은 따로 있는 공통 Apps Script가 맡고 있어서 여기서는 다루지 않습니다.
 
