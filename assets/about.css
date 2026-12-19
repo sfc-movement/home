@@ -19,7 +19,7 @@
 .ab-crumb{display:flex;gap:8px;font:500 var(--t-small) var(--sans);color:var(--a-2)}
 .ab-crumb a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--a-line)}
 .ab-crumb a:hover{color:var(--a-ink)}
-.ab-hero h1{margin-top:clamp(56px,9vw,120px);font-weight:800;font-size:var(--t-display);line-height:1.18;letter-spacing:var(--ls-head);word-break:keep-all}
+.ab-hero h1{margin-top:var(--sp-block);font-weight:800;font-size:var(--t-display);line-height:1.18;letter-spacing:var(--ls-head);word-break:keep-all}
 .ab-lead{margin-top:var(--sp-7)}
 .ab-lead p{grid-column:2;font-size:var(--t-item);line-height:1.8;color:var(--a-2);max-width:32em}
 .ab-photo{margin:clamp(56px,7vw,96px) 0 0;height:clamp(280px,40vw,560px)}
@@ -485,6 +485,15 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 /* 리듬: 같은 성격 구간끼리는 촘촘하게, 표지 바로 아래는 덜 띄운다 */
 .mn-sec+.mn-sec{padding-top:var(--sp-block)}
 .ab-hero+.ab-sec,.ab-hero+.mn-sec{padding-top:var(--sp-page-top)}
+/* 사진 없는 표지: 소개 문장을 제목 마지막 줄 높이에 나란히 놓아 대각선 빈칸을 없앤다.
+   제목이 길어 자리가 모자라면 저절로 제목 아래로 내려간다. (사진 표지·엡셔너리·역사는 제외) */
+@media (min-width:901px){
+  .ab-hero:not(:has(>.ab-photo)) .in:has(>.ab-lead:not(.aps-lead)){display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:clamp(32px,5vw,80px)}
+  .ab-hero:not(:has(>.ab-photo)) .in:has(>.ab-lead:not(.aps-lead))>.ab-crumb{flex:0 0 100%}
+  .ab-hero:not(:has(>.ab-photo)) .in:has(>.ab-lead:not(.aps-lead))>h1{flex:0 0 auto}
+  .ab-hero:not(:has(>.ab-photo)) .in>.ab-lead:not(.aps-lead){display:block;flex:1 1 22em;max-width:34em;margin:var(--sp-6) 0 0 auto;padding-bottom:.35em}
+  .ab-hero:not(:has(>.ab-photo)) .in>.ab-lead:not(.aps-lead) p{max-width:none}
+}
 .mn-wide{grid-column:1/-1!important;margin:clamp(36px,4vw,56px) 0 0!important}
 .mn-wide img{display:block;width:100%;height:auto;aspect-ratio:21/9!important;object-fit:cover;object-position:var(--pos,50% 50%);border-radius:6px}
 .ab-asm .mn-wide{margin-top:0!important}

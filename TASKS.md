@@ -145,3 +145,5 @@
   - 대상: `index.html`, `first.html`, `assets/home-b.css`, `assets/about.css`, `assets/site.css`, 캐시 쿼리
 - [x] **9-2** `[바로 가능]` **따라 내려오는 이름표가 넓은 사진을 덮는 문제 수정** (완료: 2026-12-20, Claude — 이름표를 `.mn-side` 상자로 감싸 글 줄 안에서만 움직이게 함. 함께하기·엡셔너리·비전트립·조직·학생조직 20곳, 스크롤 전 구간 겹침 0 확인)
   - 대상: `join.html`, `apsionary.html`, `vision-trip.html`, `org.html`, `students.html`, `assets/about.css`
+- [x] **9-3** `[확인 필요]` **사진 없는 표지의 대각선 빈칸 해소** (완료: 2026-12-20, Claude — 간사님 결정: 소개 문장을 제목과 나란히. 함께하기·학생조직·75대 운영위원·조직·정체성 표지에 적용, 빵부스러기↔제목 간격 120→72px. 함께하기 표지 높이 약 570→320px. 960·1100·1440px 나란히, 390px는 기존처럼 위아래, 가로 넘침 0)
+  - 대상: `assets/about.css`, 캐시 쿼리
