@@ -3,8 +3,12 @@
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbzoGk8LndBSLRUBHLBQsqJDXdLiVTDPoiOGsdOzSmSmF1SHvb46lAvn0kut5LHV8rDpDw/exec';
   const SHOW = 5;
+  if (!window.fetch) return;
+  window.SFC_FEED_URL = API;
+  // '영상과 사진'(media.js)과 한 번의 요청을 함께 쓴다.
+  const feed = window.sfcFeed || (window.sfcFeed = fetch(API).then(r => (r.ok ? r.json() : Promise.reject(r.status))));
   const lists = document.querySelectorAll('#news .news-list');
-  if (lists.length < 2 || !window.fetch) return;
+  if (lists.length < 2) return;
 
   const fromHtml = list => [...list.querySelectorAll('li a')].map(a => ({
     url: a.href,
@@ -46,8 +50,7 @@
       .slice(0, SHOW);
   };
 
-  fetch(API)
-    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+  feed
     .then(d => {
       const [notice, press] = lists;
       if (Array.isArray(d.notices) && d.notices.length) {
