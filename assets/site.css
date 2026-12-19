@@ -26,6 +26,9 @@
   --sp-section:clamp(96px,11vw,150px);  /* 성격이 다른 구간 사이(넉넉) */
   --sp-page-top:clamp(64px,8vw,112px);  /* 표지 아래 첫 구간까지 */
   --sp-block:clamp(48px,6vw,72px);      /* 같은 성격 구간끼리, 한 구간 안 덩어리 사이(촘촘) */
+  --sp-closing:clamp(120px,13vw,180px); /* 마지막 구간 → 마무리('다음 이야기'·끝맺음) */
+  /* 모서리 3단: 사진·버튼·입력 / 카드·패널·띠·대화상자 / 알약형 */
+  --r-1:6px;--r-2:8px;--r-pill:999px;
   /* 자간 3단계 */
   --ls-head:-.04em;--ls-mid:-.025em;--ls-body:-.015em;
   /* 예전 이름(옛 규칙 호환) — 새 작업에는 위 이름을 쓴다 */
@@ -65,7 +68,7 @@ p,h1,h2,h3,ul{margin:0;padding:0}ul{list-style:none}
 .gnb>li>a{display:flex;align-items:center;height:100%;padding:0 18px;font:700 var(--t-body) var(--sans);transition:color .2s}
 .gnb>li>a:hover,.gnb>li.on>a{color:var(--link)}
 :root[data-theme=dark] .gnb>li>a:hover{color:#9db8f2}
-.burger{display:none;width:44px;height:44px;margin-left:auto;place-items:center;border-radius:10px}
+.burger{display:none;width:44px;height:44px;margin-left:auto;place-items:center;border-radius:var(--r-2)}
 .burger:hover{background:var(--soft)}
 /* 메가메뉴: 다섯 갈래를 한 번에 */
 
@@ -131,7 +134,7 @@ p,h1,h2,h3,ul{margin:0;padding:0}ul{list-style:none}
 .map a:hover{color:#fff}
 
 /* 준비 중 알림 */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-pill);
   font:700 var(--t-aux) var(--sans);opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:90;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -213,7 +216,7 @@ p,h1,h2,h3,ul{margin:0;padding:0}ul{list-style:none}
 
 :root[data-theme=dark] .acc a b{color:#9db8f2}
 
-.copy{margin-left:auto;min-height:36px;padding:0 14px;border-radius:99px;font:700 var(--t-small) var(--sans);color:var(--link);border:1.5px solid var(--line);background:var(--card)}
+.copy{margin-left:auto;min-height:36px;padding:0 14px;border-radius:var(--r-pill);font:700 var(--t-small) var(--sans);color:var(--link);border:1.5px solid var(--line);background:var(--card)}
 .copy:hover{border-color:var(--blue)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .btns a{font:700 var(--t-aux) var(--sans);padding:12px 22px 12px 18px;--c:12px}
