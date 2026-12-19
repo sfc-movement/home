@@ -32,7 +32,7 @@
 .ab-tabs a:hover{color:var(--a-ink)}
 .ab-tabs a[aria-current]{color:var(--a-ink);font-weight:700}
 .ab-tabs a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--a-ink)}
-html{scroll-padding-top:150px}
+html{scroll-padding-top:152px}
 
 /* 묶음 공통 */
 .ab-sec{padding-top:clamp(96px,12vw,160px)}
@@ -108,8 +108,6 @@ html{scroll-padding-top:150px}
 .ab+.foot{margin-top:0}
 
 @media (max-width:900px){
-  .ab-tabs{top:64px}
-  html{scroll-padding-top:130px}
   .ab-grid,.ab-org{grid-template-columns:minmax(0,1fr)}
   .ab-grid>.ab-todo,.ab-grid>p:only-child,.ab-lead p{grid-column:1}
   .ab-head .ab-p{margin-top:20px}
@@ -122,6 +120,8 @@ html{scroll-padding-top:150px}
   .ab-end .in>div{margin-top:24px}
 }
 @media (max-width:640px){
+  .ab-tabs{top:64px}
+  html{scroll-padding-top:136px}
   .ab-hero h1{margin-top:48px}
   .ab-tabs .in{gap:24px;overflow-x:auto;scrollbar-width:none}
   .ab-tabs a{flex:none;font-size:15px}
@@ -341,8 +341,8 @@ html{scroll-padding-top:150px}
 @media (max-width:640px){.ev-pair,.ev-pair-w{grid-template-columns:minmax(0,1fr)}.ev-ph.ev-doc:not(.ev-pair .ev-doc){max-width:none}}
 
 /* 개선 제안 버튼과 창 */
-.fbk-fab{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#16181d;color:#fff;font:600 15px var(--sans,Pretendard,sans-serif);cursor:pointer;box-shadow:0 8px 24px rgba(22,24,29,.25)}
-.fbk-fab:hover{background:#27509b}
+.fbk-fab{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#27509b;color:#fff;font:600 15px var(--sans,Pretendard,sans-serif);cursor:pointer;box-shadow:0 8px 22px rgba(16,34,74,.24);transition:background .15s}
+.fbk-fab:hover{background:#1b3b78}
 .fbk-fab:focus-visible{outline:3px solid #27509b;outline-offset:3px}
 .fbk-fab svg{width:20px;height:20px}
 .fbk{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:10px;color:#16181d;box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -363,14 +363,14 @@ html{scroll-padding-top:150px}
 .fbk-f [aria-invalid=true]{border-color:#b3261e}
 .fbk-err{margin:0 0 12px;color:#b3261e;font-size:14px;font-weight:600}
 .fbk-act{display:flex;justify-content:flex-end}
-.fbk-send,.fbk-copy{min-height:46px;padding:0 22px;border:0;border-radius:6px;background:#16181d;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
-.fbk-send:hover,.fbk-copy:hover{background:#27509b}
+.fbk-send,.fbk-copy{min-height:46px;padding:0 22px;border:0;border-radius:6px;background:#27509b;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;transition:background .15s}
+.fbk-send:hover,.fbk-copy:hover{background:#1b3b78}
 .fbk-send:disabled{opacity:.6;cursor:wait}
 .fbk-alt{margin-top:16px;padding:16px;border-radius:8px;background:#f5f6f8;font-size:14px;line-height:1.6}
 .fbk-alt p{margin:0 0 10px}
 .fbk-copytext{box-sizing:border-box;width:100%;margin-bottom:10px;padding:10px;border:1px solid #cfd4da;border-radius:6px;font-size:13px;line-height:1.5;font-family:inherit;resize:vertical}
 .fbk-ok{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:#e8f0e9;color:#1f5130;font-size:15px;font-weight:600}
-@media (max-width:640px){.fbk-row2{grid-template-columns:minmax(0,1fr);gap:0}.fbk-fab span{display:none}.fbk-fab{padding:0 14px}}
+@media (max-width:640px){.fbk-row2{grid-template-columns:minmax(0,1fr);gap:0}.fbk-fab span{display:none}.fbk-fab{right:12px;bottom:12px;width:44px;min-height:44px;padding:0;justify-content:center;box-shadow:0 4px 14px rgba(16,34,74,.22)}}
 @media print{.fbk-fab{display:none}}
 
 /* SFC가 처음이라면 (first.html) */
@@ -387,7 +387,7 @@ html{scroll-padding-top:150px}
 @media (min-width:1081px){.gnb{flex:0 0 auto}.gnb>li{flex:none}.gnb-t{padding:0 14px!important}.top-first{display:none}.top-campus{margin-left:14px}}
 @media (max-width:1240px) and (min-width:1081px){.gnb-t{padding:0 10px!important;font-size:15.5px!important}}
 @media (max-width:1240px){.top-first .l{display:none}.top-first .s{display:inline}}
-@media (max-width:480px){.top>.in{gap:6px}.top-first{margin-right:0}.top-campus{margin-right:0;width:36px;justify-content:center;padding:0!important;font-size:0;gap:0}.burger{flex:none}.top-campus svg{width:18px;height:18px}.top-first{padding:0 11px}}
+@media (max-width:480px){.top>.in{gap:5px;padding:0 14px}.brand{gap:7px}.brand .logo{width:54px}.brand-t{padding-left:7px}.brand-t b{font-size:13px;white-space:nowrap}.top-first{margin-right:0;min-height:34px;padding:0 9px;font-size:12.5px}.top-campus{margin-right:0;width:34px;min-height:34px;justify-content:center;padding:0!important;font-size:0;gap:0}.top-campus svg{width:17px;height:17px}.burger{flex:none;width:40px;height:40px}}
 .fr .mn-name{font-size:clamp(28px,3vw,42px);line-height:1.3;letter-spacing:-.04em}
 .fr h1{word-break:keep-all}
 .fr .ab-lead .ab-btns{margin-top:28px}
@@ -436,7 +436,7 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 @media (max-width:900px){.fr-youth .mn-name{position:static}}
 @media (max-width:640px){.fr-facts .vt-row{grid-template-columns:minmax(0,1fr);gap:4px}.fr-faq summary{font-size:17px}}
 
-@media (max-width:380px){.brand-t{display:none}}
+@media (max-width:365px){.brand-t{display:none}}
 
 /* 조직 페이지: 각 묶음 아래 사진. 단체 사진은 잘리지 않게 원래 비율 */
 .org-sec-ph{margin-top:32px}
@@ -487,6 +487,7 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 /* 머리띠: 로고 왼편 SFC 배지 */
 .brand .brand-badge{display:block;height:40px;width:auto;margin-right:-2px;flex:none}
 @media (max-width:760px){.brand .brand-badge{height:32px}}
+@media (max-width:480px){.brand .brand-badge{height:28px;margin-right:-1px}}
 
 /* 다음 이야기: 다음 페이지 이름·한 줄 소개·사진을 묶은 카드 + SFC 소개 전체 목차 */
 .nx-wrap .in{padding-top:clamp(48px,6vw,72px);padding-bottom:clamp(56px,7vw,96px)}

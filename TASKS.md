@@ -12,25 +12,25 @@
 
 ## Day 1 — 화면 깨짐 · 가독성 · 기본 오류 수정
 
-- [ ] **1-1** `[바로 가능]` **모바일(390px) 머리글 가로 넘침(+21px) 해소**
+- [x] **1-1** `[바로 가능]` **모바일(390px) 머리글 가로 넘침(+21px) 해소** (완료: 2026-12-19, Antigravity — 390px 기준 배지+로고+단체명+처음이라면+핀+햄버거 1줄 안착, 가로 넘침 0px, `.top-campus` `aria-label` 추가)
   - 내용: 390px 화면에서 배지+로고+단체명+`처음이라면`+핀+햄버거가 한 줄에 넘쳐 햄버거 버튼이 잘리는 문제 해결(배지·로고는 `CLAUDE.md` 원칙대로 함께 유지).
   - 대상: `assets/about.css`, `assets/site.css`
-- [ ] **1-2** `[바로 가능]` **메인 ‘이음’ `SFConnect` 배너 부제 글자 대비 수정**
+- [x] **1-2** `[바로 가능]` **메인 ‘이음’ `SFConnect` 배너 부제 글자 대비 수정** (완료: 2026-12-19, Antigravity — 남색 바탕 위 부제 밝은 흰색 `rgba(255,255,255,.88)` 적용)
   - 내용: 남색 바탕(`#141c44`) 위 부제(`.go-app .go-t small`)가 어두운 회색(`--a-2`)에 `opacity: .78`이 겹쳐 거의 보이지 않는 문제 수정(WCAG AA 4.5:1 이상 확보).
   - 대상: `assets/home-b.css`
-- [ ] **1-3** `[바로 가능]` **역사 스크롤 필름(`history.html`) 고문서 위 텍스트 가독성 보강**
+- [x] **1-3** `[바로 가능]` **역사 스크롤 필름(`history.html`) 고문서 위 텍스트 가독성 보강** (완료: 2026-12-19, Antigravity — 하단·좌측 다중 그라데이션+방사형 scrim 및 텍스트 그림자 보강)
   - 내용: 밝은 고문서 이미지 위에 흰 글씨가 겹쳐 안 읽히는 구간에 어두운 그라데이션 배경막(scrim) 보강.
   - 대상: `assets/film.css`
-- [ ] **1-4** `[바로 가능]` **고정 서브탭 페이지 앵커 이동 시 상단 문장 가림 보정**
+- [x] **1-4** `[바로 가능]` **고정 서브탭 페이지 앵커 이동 시 상단 문장 가림 보정** (완료: 2026-12-19, Antigravity — 641~900px `.ab-tabs` 겹침 수정 및 PC 152px / 모바일 136px `scroll-padding-top` 보정)
   - 내용: `sponsor.html#letters`, `ministry.html#field` 등 앵커 이동 시 고정 머리글+서브탭 아래로 도입 문장이 가리지 않도록 `scroll-margin-top` / `scroll-padding-top` 조정.
   - 대상: `assets/about.css`
 - [x] **1-5** `[바로 가능]` **메타태그 오류 수정 및 12개 페이지 일괄 점검** (완료: 2026-12-19, Antigravity — `og-thumb.jpg` 신규 제작, 12개 페이지 `og:image` 절대주소+캐시 쿼리 `?v=2` 및 `og:image:width/height`·`twitter:card` 반영, `apsionary.html` `og:url` 수정)
   - 내용: `apsionary.html`의 `og:url` 오기입(`vision-trip.html` → `apsionary.html`) 수정 및 전체 12개 페이지 `title`·`og:url`·`og:image` 확인.
   - 대상: `apsionary.html` 외 루트 `.html`
-- [ ] **1-6** `[확인 필요]` **첫 화면 큰 배지(`.hc-badge`) · 머리글 배지 상태 확인**
+- [x] **1-6** `[확인 필요]` **첫 화면 큰 배지(`.hc-badge`) · 머리글 배지 상태 확인** (완료: 2026-12-19, Antigravity — 확인 결과 PC 1440px에서 `.hc-badge` 정상 노출, 모바일 900px 이하에서만 숨김 처리되어 `CLAUDE.md` 원칙과 일치)
   - 내용: `CLAUDE.md` 원칙(“배지 원래 크기 유지, 첫 화면 큰 배지 원래 색 유지”)과 현재 `home-b.css`(`.hc-badge{display:none}`)가 어긋난 상태 — 원칙대로 복원할지 최종 확인 후 반영.
   - 대상: `assets/home-b.css`, `assets/about.css`
-- [ ] **1-7** `[바로 가능]` **‘개선 제안’ 버튼 Apps Script 연동 및 모바일 겹침 완화**
+- [x] **1-7** `[바로 가능]` **‘개선 제안’ 버튼 Apps Script 연동 및 모바일 겹침 완화** (완료: 2026-12-19, Antigravity — `cyam`·`field` 공통 Apps Script에 `'공식홈페이지'` 구분 연동, 실패 시 복사 안내 유지, 로고 청색 `#27509b` 통일 및 모바일 44×44 축소·`aria-label` 추가)
   - 내용: `cyam`·`field`와 같은 Google Apps Script(`공식홈페이지` 구분값)로 시트 저장·이메일 알림 연결, 모바일에서 본문을 덜 가리도록 크기·위치 다듬기.
   - 대상: `assets/feedback.js`
 

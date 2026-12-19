@@ -1,7 +1,8 @@
 /* 개선 제안: 모든 페이지 오른쪽 아래 버튼 → 메뉴 / 하위 메뉴 / 내용 / 소속 / 이름(모두 필수).
-   저장: 시안 사이트의 db(feedback/<보낸 사람 id> 문서의 items 배열). 저장할 수 없는 환경이면
-   같은 내용을 복사해 sfc@sfc.or.kr 로 보내도록 안내한다. */
+   저장: 공통 Google Apps Script 웹 앱(시트 '공식홈페이지' 구분 저장 + 담당 간사 메일 알림).
+   전송에 실패하면 같은 내용을 복사해 sfc@sfc.or.kr 로 보내도록 안내한다. */
 (() => {
+  const FB_URL = 'https://script.google.com/macros/s/AKfycbyt4G1ki2iC1COk8BoJ8qYYFnfSNKZ4t12It-piI1IADSE_niqD5sIhABPNFgHsqZ0b/exec';
   const MENU = (window.SITE && window.SITE.MENU) || [];
   const EXTRA = [
     { t: '메인 화면', items: ['첫 화면', '사역 소개', '최근 소식', '이음'] },
@@ -14,7 +15,9 @@
   const opt = (v, sel) => { const o = document.createElement('option'); o.value = o.textContent = v; if (sel) o.selected = true; return o; };
 
   const fab = document.createElement('button');
-  fab.type = 'button'; fab.className = 'fbk-fab'; fab.setAttribute('aria-haspopup', 'dialog');
+  fab.type = 'button'; fab.className = 'fbk-fab';
+  fab.setAttribute('aria-haspopup', 'dialog');
+  fab.setAttribute('aria-label', '개선 제안');
   fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>개선 제안</span>';
   document.body.append(fab);
 
@@ -23,7 +26,7 @@
   dlg.innerHTML = `
     <form class="fbk-form" novalidate>
       <div class="fbk-top"><h2 id="fbk-h">개선 제안</h2><button type="button" class="fbk-x" aria-label="닫기">닫기</button></div>
-      <p class="fbk-lead">고칠 곳을 고르고 내용을 적어 주세요. 소속과 이름을 밝혀야 보낼 수 있습니다.</p>
+      <p class="fbk-lead">고칠 곳을 고르고 내용을 적어 주세요. 보내 주신 의견은 담당 간사에게 바로 전달됩니다.</p>
       <div class="fbk-row2">
         <label class="fbk-f"><span>메뉴</span><select name="menu" required></select></label>
         <label class="fbk-f"><span>하위 메뉴</span><select name="sub" required></select></label>
@@ -33,10 +36,11 @@
         <label class="fbk-f"><span>소속</span><input name="org" required autocomplete="organization" placeholder="예: 서울중부지부 / 본부 교회사역부"></label>
         <label class="fbk-f"><span>이름</span><input name="who" required autocomplete="name" placeholder="예: 홍길동 간사"></label>
       </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
       <p class="fbk-err" role="alert" hidden></p>
       <div class="fbk-act"><button type="submit" class="fbk-send">제안 보내기</button></div>
       <div class="fbk-alt" hidden>
-        <p>이 화면에서는 바로 저장할 수 없습니다. 아래 내용을 복사해 <b>${MAIL}</b>로 보내 주세요.</p>
+        <p>지금 바로 전송하지 못했습니다. 아래 내용을 복사해 <b>${MAIL}</b>로 보내 주세요.</p>
         <textarea class="fbk-copytext" rows="6" readonly></textarea>
         <button type="button" class="fbk-copy">내용 복사</button>
       </div>
@@ -74,15 +78,6 @@
     page, path: location.pathname.split('/').pop() || 'index.html', at: new Date().toISOString()
   });
 
-  let db = null, me = null;
-  const ready = (async () => {
-    try {
-      if (!window.claude || !claude.use) return;
-      const [d, u] = await Promise.all([claude.use('db'), claude.use('user')]);
-      if (d && u) { db = d; me = await u.id(); }
-    } catch (e) { db = null; }
-  })();
-
   const fallback = r => {
     const t = dlg.querySelector('.fbk-copytext');
     t.value = `[SFC 홈페이지 개선 제안]\n메뉴: ${r.menu} > ${r.sub}\n페이지: ${r.page}\n소속: ${r.org}\n이름: ${r.name}\n\n${r.body}`;
@@ -100,15 +95,25 @@
     f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
     if (bad) { err.textContent = bad[1]; show(err); f[bad[0]].setAttribute('aria-invalid', 'true'); f[bad[0]].focus(); return; }
     const r = record(), btn = f.querySelector('.fbk-send');
-    btn.disabled = true; btn.textContent = '보내는 중';
+    btn.disabled = true; btn.textContent = '보내는 중…';
     try {
-      await Promise.race([ready, new Promise(res => setTimeout(res, 4000))]);
-      if (!db || !me) throw new Error('no-db');
-      const ref = db.doc('feedback/' + me);
-      const snap = await ref.get();
-      const data = snap ? (typeof snap.data === 'function' ? snap.data() : (snap.data !== undefined ? snap.data : snap)) : null;
-      const items = data && Array.isArray(data.items) ? data.items : [];
-      await ref.set({ items: [...items, r] });
+      const payload = {
+        site: '공식홈페이지',
+        category: `${r.menu} > ${r.sub}`,
+        message: r.body,
+        name: r.name,
+        contact: r.org,
+        website: f.website ? f.website.value : '',
+        pageTitle: document.title,
+        pageUrl: location.href
+      };
+      const res = await fetch(FB_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || '전송 실패');
       show(dlg.querySelector('.fbk-ok'));
       f.body.value = '';
     } catch (x) { fallback(r); }

@@ -15,7 +15,7 @@
 | `about.html` | 예전 `about.html#...` 해시를 각 소개 페이지로 보내는 리다이렉트 |
 | `assets/site.js` | 상단 메뉴·서랍 메뉴·바닥 사이트맵(`MENU`)과 외부 링크 새 창 처리 |
 | `assets/site.css` · `assets/about.css` · `assets/home-b.css` | 공통 레이아웃·시안 B 본문·메인 스타일 (그 외 페이지별 CSS/JS는 `assets/` 참고) |
-| `assets/feedback.js` | 우측 하단 '개선 제안' 버튼 (현재 복사·이메일 안내, 추후 Google Apps Script 연결 예정) |
+| `assets/feedback.js` | 우측 하단 '개선 제안' 버튼 (공통 Google Apps Script `'공식홈페이지'` 구분 시트 저장·메일 알림, 실패 시 복사·이메일 안내) |
 | `assets/fonts/` · `assets/img/` · `assets/audio/` | 자체 호스팅 글꼴·이미지·역사 필름 배경음 |
 | `TASKS.md` | 리뉴얼 단계별 과업 체크리스트 (Claude·Antigravity가 완료 항목을 함께 체크) |
 
