@@ -16,12 +16,12 @@
   const dot = d => (d || '').replace(/-/g, '.');
   const time = d => { const t = el('time', null, dot(d)); t.dateTime = d || ''; return t; };
 
-  const showYoutube = list => {
+  const showYoutube = (list, more) => {
     const box = sec.querySelector('.md-yt');
     const videos = list.filter(v => safe(v.url) && safe(v.thumb) && v.title);
     if (!videos.length) { box.hidden = true; return false; }
     const main = videos.find(v => !v.short) || videos[0];
-    const rest = videos.filter(v => v !== main).slice(0, 2);
+    const rest = videos.filter(v => v !== main).slice(0, more);
 
     const a = box.querySelector('.md-main');
     a.href = main.url;
@@ -65,8 +65,11 @@
   };
 
   feed.then(d => {
-    const yt = showYoutube(Array.isArray(d.youtube) ? d.youtube : []);
+    const all = Array.isArray(d.youtube) ? d.youtube : [];
     const ig = showInstagram(Array.isArray(d.instagram) ? d.instagram : []);
+    // 인스타가 없으면 유튜브가 구간을 혼자 쓰므로 목록을 조금 더 길게 보여 준다.
+    const yt = showYoutube(all, ig ? 2 : 4);
+    if (!ig) sec.querySelector('.md-cols').classList.add('md-solo');
     if (yt || ig) sec.hidden = false;
   }).catch(() => {});
 })();

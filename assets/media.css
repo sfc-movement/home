@@ -25,3 +25,11 @@
   .md-grid{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){.md-thumb,.md-grid a{transition:none}}
+/* 인스타가 아직 없을 때: 유튜브가 구간 전체를 쓴다 (왼쪽 큰 영상, 오른쪽 목록) */
+@media (min-width:901px){
+  .md-solo .md-yt{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
+  .md-solo .md-yt h3{grid-column:1/-1}
+  .md-solo .md-main{grid-column:1;grid-row:2/5}
+  .md-solo .md-list{grid-column:2;grid-row:2;margin-top:0;border-top-color:var(--a-ink)}
+  .md-solo .md-yt>.news-more{grid-column:2;grid-row:3}
+}
