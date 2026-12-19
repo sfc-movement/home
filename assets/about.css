@@ -383,9 +383,11 @@ html{scroll-padding-top:152px}
 @media (max-width:1080px){.top-first{margin-left:auto;margin-right:6px;min-height:36px;padding:0 12px;font-size:13.5px}.top-first+.top-campus{margin-left:0}}
 .top-first,.top-campus{flex:none}
 .gnb-t{white-space:nowrap}
+:focus-visible{outline-color:#27509b}
+.gnb>li.gnb-bar{background:#27509b}
 /* PC에서는 메뉴 맨 앞에 같은 항목이 있으므로 고정 버튼은 좁은 화면에서만 보인다 */
-@media (min-width:1081px){.gnb{flex:0 0 auto}.gnb>li{flex:none}.gnb-t{padding:0 14px!important}.top-first{display:none}.top-campus{margin-left:14px}}
-@media (max-width:1240px) and (min-width:1081px){.gnb-t{padding:0 10px!important;font-size:15.5px!important}}
+@media (min-width:1081px){.gnb{flex:0 0 auto}.gnb>li{flex:none;align-items:center}.gnb-t{height:auto;padding:10px 14px!important;border-radius:6px}.gnb-t:focus-visible{outline:2px solid #27509b;outline-offset:2px}.top-first{display:none}.top-campus{margin-left:14px}}
+@media (max-width:1240px) and (min-width:1081px){.gnb-t{padding:10px 10px!important;font-size:15.5px!important}}
 @media (max-width:1240px){.top-first .l{display:none}.top-first .s{display:inline}}
 @media (max-width:480px){.top>.in{gap:5px;padding:0 14px}.brand{gap:7px}.brand .logo{width:54px}.brand-t{padding-left:7px}.brand-t b{font-size:13px;white-space:nowrap}.top-first{margin-right:0;min-height:34px;padding:0 9px;font-size:12.5px}.top-campus{margin-right:0;width:34px;min-height:34px;justify-content:center;padding:0!important;font-size:0;gap:0}.top-campus svg{width:17px;height:17px}.burger{flex:none;width:40px;height:40px}}
 .fr .mn-name{font-size:clamp(28px,3vw,42px);line-height:1.3;letter-spacing:-.04em}

@@ -117,7 +117,7 @@
 .y-hero .sub{margin:16px 0 0;max-width:34em;font-size:18px;line-height:1.7;color:rgba(255,255,255,.92)}
 .y-hero .btns{margin-top:24px}
 .y-cap{position:absolute;top:14px;right:max(4vw,18px);margin:0;font-size:12px;color:rgba(255,255,255,.75)}
-.y-body{position:relative;margin-top:calc(-1 * clamp(56px,7vw,110px));padding:calc(clamp(56px,7vw,110px) + 8px) 0 clamp(72px,8vw,120px);background:var(--blue);clip-path:polygon(0 clamp(56px,7vw,110px),100% 0,100% 100%,0 100%)}
+.y-body{position:relative;margin-top:calc(-1 * clamp(56px,7vw,110px));padding:calc(clamp(56px,7vw,110px) + 8px) 0 clamp(72px,8vw,120px);background:var(--blue);clip-path:polygon(0 clamp(56px,7vw,110px),100% 0,100% 100%,0 100%);border-bottom:1px solid rgba(255,255,255,.2)}
 .y-body .rows{margin-top:0}
 @media (max-width:760px){
   .y-hero{height:560px}
