@@ -24,7 +24,7 @@
 - [ ] **1-4** `[바로 가능]` **고정 서브탭 페이지 앵커 이동 시 상단 문장 가림 보정**
   - 내용: `sponsor.html#letters`, `ministry.html#field` 등 앵커 이동 시 고정 머리글+서브탭 아래로 도입 문장이 가리지 않도록 `scroll-margin-top` / `scroll-padding-top` 조정.
   - 대상: `assets/about.css`
-- [ ] **1-5** `[바로 가능]` **메타태그 오류 수정 및 12개 페이지 일괄 점검**
+- [x] **1-5** `[바로 가능]` **메타태그 오류 수정 및 12개 페이지 일괄 점검** (완료: 2026-12-19, Antigravity — `og-thumb.jpg` 신규 제작, 12개 페이지 `og:image` 절대주소+캐시 쿼리 `?v=2` 및 `og:image:width/height`·`twitter:card` 반영, `apsionary.html` `og:url` 수정)
   - 내용: `apsionary.html`의 `og:url` 오기입(`vision-trip.html` → `apsionary.html`) 수정 및 전체 12개 페이지 `title`·`og:url`·`og:image` 확인.
   - 대상: `apsionary.html` 외 루트 `.html`
 - [ ] **1-6** `[확인 필요]` **첫 화면 큰 배지(`.hc-badge`) · 머리글 배지 상태 확인**
