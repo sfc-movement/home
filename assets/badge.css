@@ -131,8 +131,8 @@
 
 /* 학신가: 악보 사진과 영상 버튼 */
 .bd-song .bd-stage img{display:block;width:min(100%,280px);height:auto;margin:0 auto;box-shadow:0 10px 30px rgba(20,16,10,.16)}
-.bd-song .bd-play{margin-top:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--a-ink);color:var(--a-bg);font:600 14.5px var(--sans);text-decoration:none}
-.bd-song .bd-play:hover{background:var(--a-blue)}
+.bd-song .bd-play{margin-top:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--a-blue);color:var(--a-bg);font:600 14.5px var(--sans);text-decoration:none}
+.bd-song .bd-play:hover{background:var(--a-blue-h)}
 .bd-song .bd-play svg{width:14px;height:14px}
 .bd-song figcaption{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--a-2)}
 

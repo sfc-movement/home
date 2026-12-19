@@ -7,7 +7,7 @@
 */
 .ab{
   --a-bg:light-dark(#ffffff,#121519);--a-ink:light-dark(#16181d,#eceef2);--a-2:light-dark(#646b76,#a2a9b5);
-  --a-line:light-dark(#e4e7eb,#2a2f38);--a-soft:light-dark(#f5f6f8,#1a1e25);--a-blue:light-dark(#27509b,#9db8f2);
+  --a-line:light-dark(#e4e7eb,#2a2f38);--a-soft:light-dark(#f5f6f8,#1a1e25);--a-blue:light-dark(#27509b,#9db8f2);--a-blue-h:light-dark(#1b3a75,#b9cdf6);
   background:var(--a-bg);color:var(--a-ink)}
 .ab h1,.ab h2,.ab h3,.ab h4{font-family:var(--sans);color:var(--a-ink);letter-spacing:-.03em}
 .ab a{color:inherit}
@@ -100,8 +100,8 @@ html{scroll-padding-top:152px}
 .ab-end p{font-size:17px;line-height:1.8;color:var(--a-2);max-width:32em}
 .ab-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .ab-btns a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font:700 16px var(--sans);transition:background .15s}
-.ab-btns .b1{background:var(--a-ink);color:var(--a-bg)}
-.ab-btns .b1:hover{background:var(--a-blue)}
+.ab-btns .b1{background:var(--a-blue);color:var(--a-bg)}
+.ab-btns .b1:hover{background:var(--a-blue-h)}
 .ab-btns .b2{box-shadow:inset 0 0 0 1px var(--a-ink);color:var(--a-ink)}
 .ab-btns .b2:hover{background:var(--a-soft)}
 .ab :focus-visible{outline:2px solid var(--a-blue);outline-offset:3px;border-radius:2px}
@@ -208,8 +208,8 @@ html{scroll-padding-top:152px}
 .sym-mark{background:#fff;box-shadow:inset 0 0 0 1px var(--a-line);padding:8px}
 .sym-mark{overflow:hidden}
 .sym-mark img{display:block;height:80px;width:80px;object-fit:contain}
-.ab .sym-play{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--a-ink);color:var(--a-bg);font:700 14px var(--sans);text-decoration:none;transition:background .15s}
-.ab .sym-play:hover{background:var(--a-blue)}
+.ab .sym-play{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--a-blue);color:var(--a-bg);font:700 14px var(--sans);text-decoration:none;transition:background .15s}
+.ab .sym-play:hover{background:var(--a-blue-h)}
 .sym-play svg{width:22px;height:22px}
 .sym-link{margin-top:8px!important}
 .sym-link a{color:var(--a-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -223,8 +223,8 @@ html{scroll-padding-top:152px}
 
 /* 후원 페이지 */
 .sp-act{display:block;margin-top:16px}
-.ab .sp-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:6px;background:var(--a-ink);color:var(--a-bg);font:700 15px var(--sans);transition:background .15s}
-.ab .sp-btn:hover{background:var(--a-blue)}
+.ab .sp-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:6px;background:var(--a-blue);color:var(--a-bg);font:700 15px var(--sans);transition:background .15s}
+.ab .sp-btn:hover{background:var(--a-blue-h)}
 .ab .sp-link{font-weight:600;color:var(--a-ink);text-decoration:underline;text-underline-offset:4px}
 .ab-rows dd a[href^="tel"],.ab-rows dd a[href^="mailto"]{color:var(--a-ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
@@ -300,11 +300,11 @@ html{scroll-padding-top:152px}
 /* 대회 바로가기·영상 */
 .ab-btns .b-wait{display:inline-flex;align-items:center;gap:8px;padding:0 24px;min-height:48px;border:1px dashed #c9ced6;border-radius:6px;color:var(--a-2);font:700 16px var(--sans);cursor:default}
 .b-wait small{font-size:12.5px;font-weight:500}
-.ev-video .vid{position:relative;display:block;overflow:hidden;border-radius:4px;background:#000}
-.ev-video .vid img{aspect-ratio:16/9;border-radius:0;transition:opacity .15s}
+.ev-video .vid,.ab a.vid{position:relative;display:block;overflow:hidden;border-radius:4px;background:#000}
+.ev-video .vid img,.ab a.vid img{aspect-ratio:16/9;border-radius:0;transition:opacity .15s}
 .ab a.vid:hover img{opacity:.85}
-.vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:12px 20px 12px 16px;border-radius:999px;background:var(--a-ink);color:#fff;font:700 15px var(--sans);transition:background .15s}
-.ab a.vid:hover .vid-play,.ab a.vid:focus-visible .vid-play{background:var(--a-blue)}
+.vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:12px 20px 12px 16px;border-radius:999px;background:#27509b;color:#fff;font:700 15px var(--sans);transition:background .15s}
+.ab a.vid:hover .vid-play,.ab a.vid:focus-visible .vid-play{background:#1b3a75}
 .vid-play svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.ev-video .vid img,.vid-play{transition:none}}
 

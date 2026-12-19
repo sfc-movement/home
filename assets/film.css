@@ -9,8 +9,8 @@
 .hist-lead p{font-size:18px;line-height:1.8;color:var(--a-2)}
 .hist-lead .ab-src{margin-top:12px;font-size:14px!important}
 .hist-top .ab-btns{margin-top:28px}
-.ab .hs-play{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--a-ink);color:var(--a-bg);font:700 16px var(--sans);cursor:pointer;transition:background .15s}
-.ab .hs-play:hover{background:var(--a-blue)}
+.ab .hs-play{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--a-blue);color:var(--a-bg);font:700 16px var(--sans);cursor:pointer;transition:background .15s}
+.ab .hs-play:hover{background:var(--a-blue-h)}
 .hs-play svg{width:18px;height:18px}
 
 /* 스크롤 필름: 무대는 머리띠 아래에 붙어 있고, 구간을 지나는 동안 스크롤이 카메라를 민다 */
