@@ -24,7 +24,7 @@
 .mx-band img[src*="field-exhibit"]{object-position:50% 26%}
 .mx-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,16,0) 38%,rgba(8,10,16,.72) 100%)}
 .mx-t{position:absolute;left:clamp(24px,3vw,40px);right:clamp(24px,3vw,40px);bottom:clamp(22px,3vw,36px);z-index:1}
-.ab .mx-t .mn-name{position:static;margin:0;color:#fff;font-size:var(--t-display)}
+.ab .mx-t .mn-name{position:static;margin:0;color:#fff;font-family:var(--display);font-weight:700;font-size:var(--t-display);letter-spacing:var(--ls-mid)}
 .mx-t p{margin:8px 0 0;font:700 var(--t-item)/1.5 var(--sans);color:rgba(255,255,255,.8);word-break:keep-all}
 .mx-body{margin-top:clamp(28px,3.5vw,44px)}
 .mx-body .mn-body{grid-column:2}

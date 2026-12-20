@@ -163,3 +163,5 @@
 - [x] **11-2** `[바로 가능]` **역사 연대표 연도가 넓은 가로 사진을 침범하는 문제 수정** (완료: 2026-12-20, Antigravity — `history.html` 연대표 12개 항목의 연도(`.ev-y`)를 `.ev-side` 상자로, 글·일반 사진을 `.ev-body`로 감싸 `.ev-wide` 넓은 사진 줄에 닿기 전(36px 여백) 멈추게 정리. PC 1440px 5개 넓은 사진 전 스크롤 구간 겹침 0px·`#ev-2015` 후속 사진 2열 정렬·모바일 390px 가로 넘침 0px 검증 완료)
   - 대상: `history.html`, `assets/about.css`, 캐시 쿼리 15개 페이지, `CLAUDE.md`
 
+- [x] **11-3** `[바로 가능]` **표지 제목 글꼴과 본문 색 정리** (완료: 2026-12-20, Claude — ① 지마켓 산스(Bold)를 메인 표어·페이지 표지 제목·사역 띠 이름에 적용(메인 표어 96→90px, 자간 `--ls-mid`, '처음이라면' 표지는 줄바꿈 문제로 Pretendard 유지), ② 두 줄 이상 읽는 설명문(사역·함께하기·조직 항목 설명, 역사 연대표, 정체성 강령 해설, 배지 설명, 표지 소개 문장, 끝맺음 설명, 처음이라면 FAQ·용어)을 회색 `--c-sub`에서 `--c-ink`로. 구간 머리 짧은 설명·날짜·캡션은 회색 유지. 15개 페이지 360·390·1440px 넘침 0·스크립트 오류 0)
+  - 대상: `assets/about.css`, `assets/home-b.css`, `assets/mcard.css`, `assets/badge.css`, `assets/film.css`, `assets/first.css`, `soon.html`, 캐시 쿼리, `CLAUDE.md`

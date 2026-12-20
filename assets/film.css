@@ -6,7 +6,7 @@
 .hist-top{margin-top:clamp(56px,9vw,120px)}
 .hist-top h1{margin:0}
 .hist-lead{margin-top:clamp(28px,3vw,40px);max-width:30em}
-.hist-lead p{font-size:18px;line-height:1.8;color:var(--a-2)}
+.hist-lead p{font-size:18px;line-height:1.8;color:var(--a-ink)}
 .hist-lead .ab-src{margin-top:12px;font-size:14px!important}
 .hist-top .ab-btns{margin-top:28px}
 .ab .hs-play{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--a-blue);color:var(--a-bg);font:700 16px var(--sans);cursor:pointer;transition:background .15s}
