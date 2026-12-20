@@ -539,3 +539,6 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 .ab .nx-wrap a{font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:normal;text-decoration:none}
 .ab .nx-wrap .nx-all a{font-size:var(--t-aux)}
 .ab .nx-wrap .nx-all a[aria-current]{font-weight:700}
+
+/* 지마켓 산스: 표지 제목부터 소제목(--t-sub)까지의 제목에 쓴다. 문장형 큰 글(강령 본문·질문 목록·선언문)은 Pretendard */
+html body main h2:not(.hs-line):not(.ap-days-h),html body .mn-name,html body .ev h3,html body .mn-body h3,html body .ab .yr-p h3,html body .nx-txt b,html body .min-list b,html body .ab-three dt,html body .ap-pop .ap-pop-body h2{font-family:var(--display);font-weight:700;letter-spacing:var(--ls-mid)}
