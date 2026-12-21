@@ -15,3 +15,7 @@
   document.getElementById('skprev').onclick = () => go(i - 1); document.getElementById('sknext').onclick = () => go(i + 1);
   ss.forEach((s, k) => s.onclick = () => go(k)); addEventListener('resize', () => go(i)); go(0);
 })();
+(() => {
+  const g = document.getElementById('skgal'), b = document.getElementById('skmore'); if (!g || !b) return;
+  b.onclick = () => { const o = g.classList.toggle('open'); b.textContent = o ? '사진 접기' : '사진 더 보기'; };
+})();
