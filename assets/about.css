@@ -542,3 +542,8 @@ mark.chk{display:inline;padding:2px 7px;border-radius:4px;background:light-dark(
 
 /* 지마켓 산스: 표지 제목부터 소제목(--t-sub)까지의 제목에 쓴다. 문장형 큰 글(강령 본문·질문 목록·선언문)은 Pretendard */
 html body main h2:not(.hs-line):not(.ap-days-h),html body .mn-name,html body .ev h3,html body .mn-body h3,html body .ab .yr-p h3,html body .nx-txt b,html body .min-list b,html body .ab-three dt,html body .ap-pop .ap-pop-body h2{font-family:var(--display);font-weight:700;letter-spacing:var(--ls-mid)}
+
+/* 회색 면 띠: '찾아보는 구간'(표·일정·문의) 하나를 흰 바탕 사이에 둔다. 연달아 두지 않는다 */
+.ab .ab-soft{background:var(--a-soft);padding-top:var(--sp-section);padding-bottom:var(--sp-section)}
+.ab .ab-soft+.ab-sec,.ab .ab-soft+.mn-sec{padding-top:var(--sp-section)}
+.mn-name{text-wrap:balance}

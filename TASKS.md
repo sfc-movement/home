@@ -167,3 +167,4 @@
   - 대상: `assets/about.css`, `assets/home-b.css`, `assets/mcard.css`, `assets/badge.css`, `assets/film.css`, `assets/first.css`, `soon.html`, 캐시 쿼리, `CLAUDE.md`
 - [x] **11-4** `[바로 가능]` **사역 띠 아래 왼쪽 빈칸 보완과 지마켓 산스 소제목까지 확장** (완료: 2026-12-21, Claude — ① `ministry.html` 6개 사역의 한 줄 소개를 사진 띠 안에서 띠 아래 왼쪽 칸(`.mx-lead`, `--t-sub`)으로 옮겨 오른쪽 설명과 5:7로 정렬(시안 A), ② 지마켓 산스를 구간 제목 h2·소제목 h3·항목 이름표·'다음 이야기' 제목·메인 사역 목록 이름·가입 팝업 제목까지 확장(`about.css` 맨 끝 한 규칙). 15개 페이지 360·390·1440px 넘침 0·스크립트 오류 0)
   - 대상: `ministry.html`, `assets/mcard.css`, `assets/about.css`, 캐시 쿼리 15개 페이지, `CLAUDE.md`
+- [x] **11-5** `[바로 가능]` **바탕색 역할 규칙과 회색 면 띠 추가** (완료: 2026-12-21, Claude — 흰=읽는 구간·회색=찾아보는 구간·사진/어두운 면=장면 전환 규칙을 레이아웃 문법에 기록, `.ab-soft` 클래스 신설, 후원 '후원 문의'·조직 '간사가 되는 길'을 회색 면 띠로(시안 A). 이름표 줄바꿈 균형(`text-wrap:balance`). 밝은/다크·390·1440px 확인)
