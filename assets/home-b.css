@@ -91,7 +91,7 @@
 .go-grp{margin-top:var(--sp-7)}
 .go-grp h3{margin:0 0 14px;font:700 var(--t-item)/1.3 var(--sans)}
 .go-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.go-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.go-6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .go-etc{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:var(--sp-5) 0 0;font:500 var(--t-aux) var(--sans)}
 .go-etc a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--a-line)}
 .go-etc a:hover{text-decoration-color:currentColor}
@@ -131,15 +131,13 @@
 .app-dl svg{width:18px;height:18px}
 
 @media (max-width:1080px){
-  .go-5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .go-6{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .go-grid,.go-4,.go-5{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .go-grid li.go-wide,.go-5 li:last-child{grid-column:1/-1}
+  .go-grid,.go-4,.go-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .go-grid li.go-wide{grid-column:1/-1}
   .go-app{padding:18px}
   .ab a.go{min-height:132px;padding:18px;gap:20px}
-  .go-5 li:last-child a.go{flex-direction:row;align-items:center;justify-content:flex-start;min-height:0;padding:18px 20px;gap:16px}
-  .go-5 li:last-child .go-t{min-height:0;text-align:left}
   .ic-cyam-img{height:16px}
 }
 @media (prefers-reduced-motion:reduce){.ab a.go{transition:none}.ab a.go:hover{transform:none}}
