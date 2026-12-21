@@ -16,6 +16,10 @@
 .sk-people b{display:block;font:700 var(--t-item)/1.4 var(--sans);letter-spacing:var(--ls-mid)}
 .sk-people span{display:block;margin-top:var(--sp-1);font-size:var(--t-aux);color:var(--c-sub)}
 
+/* 개요 안 넓은 사진 */
+.sk-wide{margin:clamp(48px,6vw,80px) 0 0}
+.sk-wide img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-1);object-position:var(--pos,50% 50%)}
+
 /* 말씀 판 */
 .sk-verse{margin:clamp(56px,7vw,96px) 0 0}
 .sk-verse p{margin:0;font:700 var(--t-section)/1.42 var(--sans);letter-spacing:var(--ls-head);color:var(--c-blue);word-break:keep-all;max-width:22em;text-wrap:balance}
