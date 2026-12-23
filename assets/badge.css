@@ -5,7 +5,7 @@
 .ab .bd-head h2{font-weight:800;font-size:var(--t-section);line-height:1.3;letter-spacing:var(--ls-head);word-break:keep-all}
 .bd-head p{font-size:var(--t-body);line-height:1.8;color:var(--a-ink);max-width:34em;word-break:keep-all}
 .bd-grid{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);align-items:start}
-.bd-stage{position:sticky;top:154px;margin:0;padding:clamp(24px,3vw,40px) 24px 24px;border-radius:var(--r-2);background:#eef2f8;color:#16181d;text-align:center;--bd:#27509b;--hi:#ffc93c}
+.bd-stage{position:sticky;top:154px;margin:0;padding:clamp(24px,3vw,40px) 24px 24px;border-radius:var(--r-2);background:#eef2f8;color:#16181d;text-align:center;--bd:#27509b}
 .bd-stage svg{display:block;width:min(100%,300px);height:auto;margin:0 auto;overflow:visible}
 .bd-kw{min-height:2.9em;margin-top:20px;display:grid;place-items:center;font:700 var(--t-item)/1.45 var(--sans);letter-spacing:var(--ls-mid);word-break:keep-all}
 .bd-kw span{grid-area:1/1;opacity:0;transition:opacity .45s}
@@ -31,65 +31,67 @@
 .bd-src{margin-top:20px;font-size:var(--t-small);color:var(--a-2)}
 @keyframes bdbar{from{width:0}to{width:100%}}
 
-/* ── 배지 그림 ── */
-.bd-art *{transition:opacity .5s,fill .5s}
-.bd-art .ring,.bd-art .field{fill:var(--bd)}
-.bd-art .band,.bd-art .lt,.bd-art .ht,.bd-art .hd{fill:#fff}
-.bd-art .fg{fill:#5c86cf;opacity:0}
-.bd-art .ov{fill:none;opacity:0}
-.bd-art .o-out{stroke:var(--hi);stroke-width:3.2;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:1}
-.bd-art .o-nib{stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.bd-art .o-hole{fill:#fff;stroke:none}
-.bd-art .o-band,.bd-art .o-top,.bd-art .o-bot{stroke:var(--hi);stroke-width:6.6;stroke-linejoin:miter}
-.bd-art .o-top{stroke:#fff}
-.bd-art .o-ring{stroke:var(--hi);stroke-width:5.8;stroke-linejoin:miter}
-.bd-art .o-echo{stroke:#fff;stroke-width:2}
-.bd-art .o-sweep{opacity:0}
-
-/* 1 펜 */
-.bd[data-step="1"] .lt,.bd[data-step="1"] .ht,.bd[data-step="1"] .hd,.bd[data-step="1"] .band{opacity:.1}
-.bd[data-step="1"] .o-out{opacity:1;animation:bddraw 1.7s .15s cubic-bezier(.2,.7,.2,1) both}
-.bd[data-step="1"] .o-nib{opacity:1;animation:bddraw .7s 1.5s ease-out both}
-.bd[data-step="1"] .o-hole{opacity:1;transition-delay:2s}
-@keyframes bddraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-/* 2 넓은 테두리 */
-.bd[data-step="2"] .lt,.bd[data-step="2"] .ht,.bd[data-step="2"] .hd{opacity:.22}
-.bd[data-step="2"] .o-band{opacity:1;animation:bdwide 2.2s .2s cubic-bezier(.3,0,.2,1) 2 both}
-@keyframes bdwide{0%,100%{stroke-width:6.6}45%{stroke-width:15}}
-/* 3 ㄷ 과 ㅅ */
-.bd[data-step="3"] .lt,.bd[data-step="3"] .ht,.bd[data-step="3"] .hd{opacity:.22}
-.bd[data-step="3"] .band{fill:var(--bd)}
-.bd[data-step="3"] .o-top{opacity:1;animation:bdup 1.1s .5s cubic-bezier(.2,.7,.2,1) both}
-.bd[data-step="3"] .o-bot{opacity:1;animation:bddown 1.1s .5s cubic-bezier(.2,.7,.2,1) both}
-@keyframes bdup{to{transform:translateY(-5px)}}
-@keyframes bddown{to{transform:translateY(5px)}}
-/* 4 두 선 */
-.bd[data-step="4"] .lt,.bd[data-step="4"] .ht,.bd[data-step="4"] .hd{opacity:.22}
-.bd[data-step="4"] .o-ring{animation:bdone 4.4s .2s linear both}
-.bd[data-step="4"] .o-band{animation:bdtwo 4.4s .2s linear both}
-@keyframes bdone{0%{opacity:0}8%,36%{opacity:1}44%,72%{opacity:0}80%,100%{opacity:1}}
-@keyframes bdtwo{0%,36%{opacity:0}44%,72%{opacity:1}80%,100%{opacity:0}}
-/* 5 청색 */
-.bd[data-step="5"] .lt,.bd[data-step="5"] .ht,.bd[data-step="5"] .hd{opacity:.14}
-.bd[data-step="5"] .band{opacity:.3}
-.bd[data-step="5"] .o-sweep{opacity:1;animation:bdsweep 1.9s .3s cubic-bezier(.3,0,.3,1) both}
-@keyframes bdsweep{from{transform:translateX(-340px)}to{transform:translateX(340px)}}
-.bd[data-step="5"] .field,.bd[data-step="5"] .ring{fill:#2f66c4}
-/* 6 흰 심장 */
-.bd[data-step="6"] .lt,.bd[data-step="6"] .hd{opacity:.2}
-.bd[data-step="6"] .band{opacity:.45}
-.bd[data-step="6"] .pulse{animation:bdbeat 1.8s .3s ease-in-out 2 both}
-.bd[data-step="6"] .o-echo{animation:bdecho 1.8s .3s ease-out 2 both}
-.bd[data-step="6"] .o-echo.e2{animation-delay:.6s}
-@keyframes bdbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.07)}}
-@keyframes bdecho{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.42)}}
-/* 7 오른손과 심장 */
-.bd[data-step="7"] .lt{opacity:.2}
-.bd[data-step="7"] .band{opacity:.45}
-.bd[data-step="7"] .fg{opacity:1}
-.bd[data-step="7"] .offer{animation:bdoffer 1.6s .3s cubic-bezier(.2,.7,.2,1) both}
-@keyframes bdoffer{to{transform:translateY(-10px)}}
-
+/* ── 배지 그림(레이어 원본): 처음 닿으면 한 번 완성되는 모습을 보여 주고, 그다음부터는 고른 줄의 부분만 남긴다 ── */
+.bd-v2 path,.bd-v2 g,.bd-v2 rect{transition:opacity .5s;transform-box:view-box}
+.bd-v2 .base,.bd-v2 .hand,.bd-v2 .heart,.bd-v2 .lt{fill:#fff}
+.bd-v2 .thin,.bd-v2 .field{fill:var(--bd)}
+.bd-v2 .wide{fill:var(--bd);opacity:.38}
+.bd-v2 .g-wide,.bd-v2 .up,.bd-v2 .lo,.bd-v2 .h-full,.bd-v2 .h-dropw{opacity:0}
+/* 심장은 셋: 손에 얹힌 모양(h-seat, 원본), 온전한 모양(h-full, 심장만 보일 때), 내려앉는 동안 손 뒤로 가려지는 모양(h-drop) */
+.bd-v2 .cover{fill:#fff;opacity:0}
+.bd-v2 .dr{fill:none;stroke:#fff;stroke-width:18;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:1.02;stroke-dashoffset:0}
+@keyframes bddraw{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+@keyframes bdfill{from{transform:translateY(0)}to{transform:translateY(-345px)}}
+@keyframes bdin{from{opacity:0}to{opacity:1}}
+@keyframes bdout{from{opacity:1}to{opacity:0}}
+@keyframes bdhand{from{opacity:0;transform:translate(14px,18px)}to{opacity:1;transform:none}}
+@keyframes bdheart{0%{opacity:0;transform:translateY(-20px)}45%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes bdlt{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes bdup{to{transform:translateY(-7px)}}
+@keyframes bddown{to{transform:translateY(7px)}}
+/* 0. 처음 한 번: 펜 모양 선 → 청색 → 오른손 → 심장 → S.F.C. */
+.bd.bd-intro #bd-m1 .dr{animation:bddraw 1.5s .2s cubic-bezier(.6,0,.3,1) both}
+.bd.bd-intro .bd-v2 .cover{opacity:1;animation:bdfill 1.1s 1.5s cubic-bezier(.6,0,.3,1) both}
+.bd.bd-intro .bd-v2 .hand{animation:bdhand .9s 2.5s cubic-bezier(.2,.7,.2,1) both}
+.bd.bd-intro .bd-v2 .h-seat{animation:bdin .01s 4.05s both}
+.bd.bd-intro .bd-v2 .h-dropw{opacity:1;transition:none;animation:bdout .01s 4.05s both}
+.bd.bd-intro .bd-v2 .h-drop{animation:bdheart .9s 3.1s cubic-bezier(.2,.7,.2,1) both}
+.bd.bd-intro .bd-v2 .lt{animation:bdlt .6s 3.9s cubic-bezier(.2,.7,.2,1) both}
+.bd.bd-intro .bd-v2 .l2{animation-delay:4.1s}.bd.bd-intro .bd-v2 .l3{animation-delay:4.3s}
+/* 1. 전체 모양은 펜 */
+.bd[data-step="1"] .bd-v2 :is(.field,.hand,.h-seat,.lt){opacity:.07}
+.bd[data-step="1"] #bd-m1 .dr{animation:bddraw 1.7s .25s cubic-bezier(.6,0,.3,1) both}
+/* 2. 넓게 그린 테두리 */
+.bd[data-step="2"] .bd-v2 :is(.field,.hand,.h-seat,.lt){opacity:.07}
+.bd[data-step="2"] .bd-v2 .g-thin{opacity:.25}
+.bd[data-step="2"] .bd-v2 .g-wide{opacity:1}
+.bd[data-step="2"] .bd-v2 .wide{opacity:1}
+.bd[data-step="2"] #bd-m2 .dr{animation:bddraw 1.7s .25s cubic-bezier(.6,0,.3,1) both}
+/* 3. ㄷ 자와 ㅅ 자 */
+.bd[data-step="3"] .bd-v2 :is(.field,.hand,.h-seat,.lt){opacity:.07}
+.bd[data-step="3"] .bd-v2 .g-thin{opacity:0}
+.bd[data-step="3"] .bd-v2 :is(.up,.lo){opacity:1}
+.bd[data-step="3"] .bd-v2 .lo{opacity:.55}
+.bd[data-step="3"] .bd-v2 .up{animation:bdup 1.1s .5s cubic-bezier(.2,.7,.2,1) both}
+.bd[data-step="3"] .bd-v2 .lo{animation:bddown 1.1s .5s cubic-bezier(.2,.7,.2,1) both}
+/* 4. 굵고 가는 두 선 */
+.bd[data-step="4"] .bd-v2 :is(.field,.hand,.h-seat,.lt){opacity:.07}
+.bd[data-step="4"] .bd-v2 .g-wide{opacity:1}
+.bd[data-step="4"] #bd-m1 .dr{animation:bddraw 1.4s .25s cubic-bezier(.6,0,.3,1) both}
+.bd[data-step="4"] #bd-m2 .dr{animation:bddraw 1.4s 1.9s cubic-bezier(.6,0,.3,1) both}
+/* 5. 바탕의 청색 */
+.bd[data-step="5"] .bd-v2 :is(.hand,.h-seat,.lt){opacity:.1}
+.bd[data-step="5"] .bd-v2 .cover{opacity:1;animation:bdfill 1.5s .3s cubic-bezier(.6,0,.3,1) both}
+/* 6. 심장의 흰색 */
+.bd[data-step="6"] .bd-v2 :is(.hand,.lt){opacity:.14}
+.bd[data-step="6"] .bd-v2 .h-seat{opacity:0}
+.bd[data-step="6"] .bd-v2 .h-full{opacity:1;transition:opacity .9s .2s}
+/* 7. 심장을 든 오른손 */
+.bd[data-step="7"] .bd-v2 .lt{opacity:.14}
+.bd[data-step="7"] .bd-v2 .hand{animation:bdhand 1s .25s cubic-bezier(.2,.7,.2,1) both}
+.bd[data-step="7"] .bd-v2 .h-seat{animation:bdin .01s 2.05s both}
+.bd[data-step="7"] .bd-v2 .h-dropw{opacity:1;transition:none;animation:bdout .01s 2.05s both}
+.bd[data-step="7"] .bd-v2 .h-drop{animation:bdheart 1s 1s cubic-bezier(.2,.7,.2,1) both}
 @media (max-width:900px){
   .bd-head,.bd-grid{grid-template-columns:minmax(0,1fr)}
   .bd-head p{margin-top:16px}
@@ -101,13 +103,12 @@
   .bd-row{padding:26px 0}
 }
 @media (prefers-reduced-motion:reduce){
-  .bd-art *,.bd-kw span{transition:none}
-  .bd-art .ov,.bd-art .pulse,.bd-art .offer,.bd-row::before{animation:none!important}
-  .bd[data-step="1"] .o-out,.bd[data-step="1"] .o-nib{stroke-dashoffset:0}
-  .bd[data-step="3"] .o-top{transform:translateY(-5px)}.bd[data-step="3"] .o-bot{transform:translateY(5px)}
-  .bd[data-step="4"] .o-ring{opacity:1}
-  .bd[data-step="6"] .o-echo.e2{opacity:.5;transform:scale(1.2)}
-  .bd[data-step="7"] .offer{transform:translateY(-10px)}
+  .bd-kw span{transition:none}
+  .bd-row::before{animation:none!important}
+  .bd-v2 *{animation:none!important;transition:none}
+  .bd-v2 .cover{opacity:0!important}
+  .bd-v2 .h-drop{transform:none!important;opacity:1!important}
+  .bd[data-step="3"] .bd-v2 .up{transform:translateY(-7px)}.bd[data-step="3"] .bd-v2 .lo{transform:translateY(7px)}
   .bd-ctl{display:none}
 }
 

@@ -12,9 +12,16 @@
     const DUR = 5500; let step = 0, timer = 0, played = false;
     bd.style.setProperty('--bd-dur', DUR + 'ms');
     const show = n => { step = n; bd.dataset.step = n; rows.forEach((r, i) => r.setAttribute('aria-pressed', i + 1 === n)); };
-    const stop = () => { clearTimeout(timer); bd.classList.remove('playing'); if (lab) lab.textContent = step ? '이어서 보기' : '처음부터 보기'; };
+    const stop = () => { clearTimeout(timer); bd.classList.remove('playing', 'bd-intro'); if (lab) lab.textContent = step ? '이어서 보기' : '처음부터 보기'; };
     const tick = () => { timer = setTimeout(() => { if (step >= rows.length) { show(0); stop(); } else { show(step + 1); tick(); } }, DUR); };
-    const play = () => { show(step === 0 || step >= rows.length ? 1 : step); bd.classList.add('playing'); lab.textContent = '멈춤'; clearTimeout(timer); tick(); };
+    const go = () => { show(step === 0 || step >= rows.length ? 1 : step); bd.classList.add('playing'); lab.textContent = '멈춤'; clearTimeout(timer); tick(); };
+    // 배지 칸은 처음 한 번, 배지가 완성되는 모습을 먼저 보여 준 뒤 일곱 줄로 넘어간다.
+    let intro = bd.hasAttribute('data-intro');
+    const play = () => {
+      if (!intro || step) return go();
+      intro = false; show(0); bd.classList.add('playing', 'bd-intro'); lab.textContent = '멈춤'; clearTimeout(timer);
+      timer = setTimeout(() => { bd.classList.remove('bd-intro'); go(); }, 5600);
+    };
     if (ctl) ctl.onclick = () => bd.classList.contains('playing') ? stop() : play();
     rows.forEach((r, i) => r.onclick = () => { stop(); show(step === i + 1 && !narrow.matches ? 0 : i + 1); if (lab) lab.textContent = step ? '이어서 보기' : '처음부터 보기'; });
     if (bd.hasAttribute('data-auto') && ctl) {
