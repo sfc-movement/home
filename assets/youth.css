@@ -1,0 +1,24 @@
+/* 교회청소년사역부(youth.html): 섬기는 사람들·지방담당간사·Teen-SFC 목록·게시판 자리. 회색 줄(.y-sk)과 회색 면(.y-ph)은 자료를 받기 전 자리표시다. */
+.y-sk{display:block;height:14px;margin:12px 0;border-radius:4px;background:var(--a-line)}
+.y-ph{background:var(--a-soft);border-radius:var(--r-1)}
+.y-wide{aspect-ratio:21/9;margin-top:var(--sp-6)}
+.y-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-7) clamp(32px,5vw,72px);margin-top:var(--sp-7)}
+.y-person{display:grid;grid-template-columns:140px minmax(0,1fr);gap:var(--sp-5);align-items:start}
+.y-person .y-ph{aspect-ratio:4/5}
+.y-person h3{margin:0;font:700 var(--t-sub)/1.2 var(--display);letter-spacing:var(--ls-mid)}
+.y-role{margin:6px 0 0;font-size:var(--t-aux);color:var(--c-sub)}
+.y-person .vt-info{margin-top:var(--sp-4)}
+.y-person .vt-row{grid-template-columns:76px minmax(0,1fr)}
+.y-map{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.y-map img{width:100%;border-radius:var(--r-1);display:block}
+.y-teen{margin-top:var(--sp-6);border-top:1px solid var(--a-ink)}
+.y-teen>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:var(--sp-5);padding:18px 0;border-bottom:1px solid var(--a-line);align-items:baseline}
+.y-teen b{font:700 var(--t-item)/1.4 var(--sans)}.y-teen small{display:block;font-size:var(--t-small);color:var(--c-sub);font-weight:400}
+.y-teen p{margin:0;font-size:var(--t-body);line-height:1.6}.y-teen span{font-size:var(--t-aux);color:var(--c-sub);white-space:nowrap}
+.y-board{position:relative;margin-top:var(--sp-7);border-top:1px solid var(--a-ink);min-height:360px}
+.y-board>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);column-gap:clamp(20px,3vw,48px);padding:26px 0;border-bottom:1px solid var(--a-line)}
+.y-board .y-sk{margin:8px 0}
+.y-board .y-ph{position:absolute;right:0;top:28px;width:calc((100% - 2 * clamp(20px,3vw,48px)) * 5 / 12);aspect-ratio:4/3}
+@media (max-width:900px){.y-people{grid-template-columns:1fr}.y-map{grid-template-columns:1fr}.y-teen>div{grid-template-columns:1fr;gap:4px}.y-board>div{grid-template-columns:76px minmax(0,1fr)}.y-board .y-ph{display:none}.y-board>div::before{content:"";grid-row:1/3;width:76px;aspect-ratio:1;background:var(--a-soft);border-radius:var(--r-1)}}
+.y-person dd{overflow-wrap:anywhere}
+@media (max-width:640px){.ab-tabs{overflow-x:auto;scrollbar-width:none}.ab-tabs .in{width:max-content;min-width:100%;box-sizing:border-box}.ab-tabs a{white-space:nowrap}.y-person{grid-template-columns:96px minmax(0,1fr);gap:var(--sp-4)}}
