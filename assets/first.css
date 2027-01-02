@@ -129,3 +129,8 @@ main .sub{position:static;opacity:1;visibility:visible;transform:none;min-width:
 
 /* 처음이라면은 별도 레이아웃: 공통 마무리 간격 변경과 상관없이 원래 간격 유지 */
 .ab-end{margin-top:clamp(120px,14vw,200px)}
+
+/* 질문 구간의 작은모임 사진 */
+.m2 .q-ph{margin-top:40px;aspect-ratio:21/9}
+.m2 .q-ph img{object-position:50% 62%}
+@media (max-width:640px){.m2 .q-ph{margin-top:28px;aspect-ratio:4/3}}
