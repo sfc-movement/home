@@ -14,7 +14,7 @@
 | `join.html` · `apply.html` · `sponsor.html` | 함께하기·가입 신청하기·후원 |
 | `students.html` · `students-committee.html` | 학생조직: 전국학생신앙운동 소개와 75대 운영위원 소개(위원은 `assets/students-committee.js`의 `COMMITTEE` 배열에 한 사람씩 넣는다, 스타일 `assets/students.css`) |
 | `sketch.html` · `sketch-<이름>.html` | 사역 스케치 목록과 스케치 한 편씩. 목록·메인 카드는 `assets/sketches.js`의 `SKETCHES` 배열에 맨 위로 한 편씩 추가한다(다른 사역부 사이트 스케치는 바깥 주소로). 스타일·동작 `assets/sketch.css`·`assets/sketch.js`, 사진 `assets/img/sketch/<이름>/` |
-| `youth.html` · `youth-people.html` · `youth-local.html` · `youth-teen.html` · `youth-board.html` | 교회청소년사역부 시안. 큰 갈래마다 한 장씩(소개 · 섬기는 사람들 · 지방사역 이야기 · 청소년 사역 이야기 · 게시판) 나누고 표지 아래 탭으로 오간다(간사님 결정: 한 페이지 안은 기각). 스타일 `assets/youth.css`, 그림 `assets/img/youth/`. 사역부 확인용으로 올려 둔 상태라 메뉴에 잇지 않았고 `noindex`를 달았다 |
+| `youth.html` | 교회청소년사역부 시안. '처음이라면'처럼 한 페이지에 탭 다섯(소개 · 섬기는 사람들 · 지방사역 이야기 · 청소년 사역 이야기 · 게시판)을 두고 같은 페이지 안에서 오간다(사역부 요청: 갈래별로 여러 장으로 나누는 안은 기각). 스타일 `assets/youth.css`, 그림 `assets/img/youth/`. 사역부 확인용으로 올려 둔 상태라 메뉴에 잇지 않았고 `noindex`를 달았다 |
 | `soon.html` | 아직 개편 전인 사역 하위 페이지용 준비 중 안내 (`?t=youth/church/mission/unity/training`) |
 | `about.html` | 예전 `about.html#...` 해시를 각 소개 페이지로 보내는 리다이렉트 |
 | `assets/site.js` | 상단 메뉴·서랍 메뉴·바닥 사이트맵(`MENU`)과 외부 링크 새 창 처리 |
@@ -26,7 +26,7 @@
 | `TASKS.md` | 리뉴얼 단계별 과업 체크리스트 (Claude·Antigravity가 완료 항목을 함께 체크) |
 
 - 참고: `assets/site.js` 상단에 `build.py` 주석이 남아 있으나 현재 이 저장소에는 별도 빌드 스크립트가 없다. 루트 `.html`과 `assets/`를 직접 수정한다(추후 빌드 도구를 도입하면 이 지침을 갱신한다).
-- 공통 머리글(`<header class="top">`)과 바닥글(`<footer class="foot">`)이 각 루트 `.html`에 들어 있으므로, 머리글·바닥글이나 캐시 무효화 쿼리(`?v=...`)를 바꿀 때는 22개 페이지(`about.html` 제외, `soon.html`·`students*.html`·`sketch*.html`·`youth*.html` 포함)를 함께 맞춘다.
+- 공통 머리글(`<header class="top">`)과 바닥글(`<footer class="foot">`)이 각 루트 `.html`에 들어 있으므로, 머리글·바닥글이나 캐시 무효화 쿼리(`?v=...`)를 바꿀 때는 18개 페이지(`about.html` 제외, `soon.html`·`students*.html`·`sketch*.html`·`youth.html` 포함)를 함께 맞춘다.
 - 작업 순서: `git pull --rebase` → 수정 → 로컬 미리보기(`python3 -m http.server`) 및 브라우저(390px·1440px) 확인 → `git pull --rebase` → 커밋·푸시(1~2분 뒤 반영).
 
 ## 합의된 원칙
@@ -48,7 +48,7 @@
 - 리듬: 성격이 다른 구간 사이는 `--sp-section`(넉넉), 같은 성격 구간끼리(`.mn-sec+.mn-sec`)는 `--sp-block`(촘촘), 표지 바로 아래는 `--sp-page-top`. 모든 구간을 같은 간격으로 띄우지 않는다.
 - 5:7 격자에서 오른쪽 글이 길면 왼쪽 이름표(`.mn-name`)·역사 연도(`.ev-y`)를 PC(901px 이상)에서 따라 내려오게(sticky) 해 왼쪽 칸이 비지 않게 한다. 이름표는 `<div class="mn-side">`, 역사 연도는 `<div class="ev-side">`로 감싸서 글 줄(`.mn-body`·`.ev-body`) 안에서만 움직이고 아래 넓은 사진 줄(`.mn-wide`·`.ev-wide`)에 닿기 전에 멈추게 한다(새 구간을 만들 때도 같은 구조).
 - 사진 없는 표지(함께하기·학생조직·조직·정체성 등)는 PC(901px 이상)에서 소개 문장을 제목 마지막 줄 높이에 나란히 둔다(대각선 빈칸 방지, 제목이 길면 저절로 아래로). 빵부스러기↔제목 간격은 `--sp-block`. 사진 표지·엡셔너리·역사 표지는 기존 배치.
-- 교회청소년사역부와 훈련사역부는 별도 사이트를 두지 않고 이 홈페이지 안의 페이지로 들어온다(대학청년·선교는 별도 사이트로 연결). `youth*.html` 다섯 장은 사역부가 자료를 채울 때까지 회색 자리표시(`.y-sk`·`.y-ph`)를 그대로 보이게 둔다(간사님 결정, 자리표시 숨김 원칙의 예외). 정식으로 열 때 `noindex`를 지우고 사역 메뉴·'준비 중' 연결을 이 페이지로 바꾼다.
+- 교회청소년사역부와 훈련사역부는 별도 사이트를 두지 않고 이 홈페이지 안의 페이지로 들어온다(대학청년·선교는 별도 사이트로 연결). `youth.html`은 사역부가 자료를 채울 때까지 회색 자리표시(`.y-sk`·`.y-ph`)를 그대로 보이게 둔다(간사님 결정, 자리표시 숨김 원칙의 예외). 정식으로 열 때 `noindex`를 지우고 사역 메뉴·'준비 중' 연결을 이 페이지로 바꾼다.
 - '처음이라면'(`first.html`)과 가입 신청(`apply.html`)은 구체적인 요구 사항에 맞춰 일부러 따로 만든 레이아웃이다. 공통 레이아웃 문법 정리·통일 작업 대상에서 빼고, 이 두 페이지를 다른 페이지 문법에 맞추지 않는다(글자·색 규칙은 그대로 따른다).
 - 자료가 아직 없는 자리표시(회색 칸·'이름 · ○○대')는 공개 페이지에 두지 않고 `hidden`으로 숨겨 둔다(예: `first.html`의 선배 후기 `#voices` — 자료가 오면 `hidden`을 지운다).
 - campus.sfc.or.kr로 가는 버튼·메뉴·제목은 '우리 학교 SFC 찾기'로 통일한다. 머리글 핀 버튼처럼 좁은 자리만 '캠퍼스 찾기'로 줄여 쓴다('가까운 캠퍼스 찾기'·'우리 캠퍼스 찾기'는 쓰지 않는다).
